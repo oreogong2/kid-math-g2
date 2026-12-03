@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<title>二年级数学闯关大冒险</title>
+<style>
+/* 二年级数学闯关大冒险 — 暖色卡通风，专为 iPad Safari */
+:root {
+  --bg: #fff3dc;
+  --bg2: #ffe4b8;
+  --ink: #5a3320;
+  --ink2: #8a5a38;
+  --card: #fffdf8;
+  --coral: #ff6b4a;
+  --coral-d: #e45334;
+  --sun: #ffd166;
+  --sun-d: #e9b63c;
+  --mint: #6fd39a;
+  --mint-d: #49b677;
+  --sky: #6ec3ff;
+  --sky-d: #3ea3e8;
+  --lilac: #c9a7ff;
+  --lilac-d: #a57eef;
+  --pink: #ff9ec4;
+  --pink-d: #ef76a7;
+  --orange: #ffb347;
+  --shadow: 0 8px 0 rgba(90, 51, 32, 0.14);
+  --radius: 22px;
+  --safe-t: max(12px, env(safe-area-inset-top));
+  --safe-b: max(16px, env(safe-area-inset-bottom));
+  --safe-l: max(16px, env(safe-area-inset-left));
+  --safe-r: max(16px, env(safe-area-inset-right));
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 10%, #fff7 0 40px, transparent 41px),
+    radial-gradient(circle at 88% 16%, #fff6 0 28px, transparent 29px),
+    linear-gradient(180deg, #fff8e8 0%, var(--bg) 38%, #ffe7c4 100%);
+}
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--safe-t) var(--safe-l) var(--safe-b) var(--safe-r);
+}
+.hidden { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+button, input {
+  font-family: inherit;
+  font-size: 20px;
+}
+
+/* ----- 按钮 ----- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 58px;
+  min-width: 58px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--sun);
+  box-shadow: 0 6px 0 var(--sun-d);
+  cursor: pointer;
+  line-height: 1.2;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--sun-d); }
+.btn:disabled { opacity: 0.45; transform: none; cursor: default; }
+.btn-coral { background: var(--coral); color: #fff; box-shadow: 0 6px 0 var(--coral-d); }
+.btn-coral:active { box-shadow: 0 3px 0 var(--coral-d); }
+.btn-mint { background: var(--mint); color: #214; box-shadow: 0 6px 0 var(--mint-d); }
+.btn-mint:active { box-shadow: 0 3px 0 var(--mint-d); }
+.btn-sky { background: var(--sky); color: #143; box-shadow: 0 6px 0 var(--sky-d); }
+.btn-sky:active { box-shadow: 0 3px 0 var(--sky-d); }
+.btn-lilac { background: var(--lilac); color: #214; box-shadow: 0 6px 0 var(--lilac-d); }
+.btn-lilac:active { box-shadow: 0 3px 0 var(--lilac-d); }
+.btn-ghost {
+  background: #fff;
+  box-shadow: 0 6px 0 rgba(90, 51, 32, 0.12);
+  border: 3px solid #f0d7b0;
+}
+.btn-wide { width: 100%; max-width: 420px; }
+.btn-lg { min-height: 68px; font-size: 24px; border-radius: 22px; }
+.icon-btn {
+  width: 56px; height: 56px; padding: 0; border-radius: 16px;
+  font-size: 26px;
+}
+
+.fab-mute {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  z-index: 40;
+  width: 56px; height: 56px;
+  border: 0; border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 0 rgba(90, 51, 32, 0.16);
+  font-size: 24px;
+  cursor: pointer;
+}
+.fab-mute:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(90, 51, 32, 0.16); }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  min-height: 56px;
+}
+.topbar h2 {
+  flex: 1;
+  font-size: 22px;
+  line-height: 1.25;
+  padding-right: 56px;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  border: 3px solid #ffe9bf;
+}
+
+/* ----- 首页 ----- */
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 100%;
+  padding-top: 8px;
+}
+.home-deco {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 40px;
+  opacity: 0.85;
+  animation: floaty 8s ease-in-out infinite;
+}
+.cloud:before, .cloud:after {
+  content: ""; position: absolute; background: #fff; border-radius: 50%;
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.hill {
+  position: absolute; bottom: -40px; width: 140%; height: 180px;
+  background: #b7e37d; border-radius: 50% 50% 0 0;
+  left: -20%;
+}
+.hill.two { bottom: -70px; height: 160px; background: #8dcf66; left: -40%; width: 120%; }
+.title-wrap { position: relative; z-index: 2; margin-top: 12px; }
+.game-title {
+  font-size: clamp(32px, 6.2vw, 56px);
+  line-height: 1.2;
+  color: #d94b2b;
+  text-shadow: 0 4px 0 #ffe29a, 0 8px 0 rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.04em;
+}
+.game-sub {
+  margin-top: 8px;
+  font-size: 18px;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.mascot {
+  position: relative;
+  z-index: 2;
+  margin: 10px 0 6px;
+  width: 168px;
+  height: 168px;
+}
+.mascot svg { width: 100%; height: 100%; overflow: visible; }
+.speech {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  border-radius: 18px;
+  padding: 10px 16px;
+  font-weight: 700;
+  color: var(--ink2);
+  box-shadow: 0 4px 0 rgba(90, 51, 32, 0.1);
+  margin-bottom: 14px;
+  max-width: 420px;
+}
+.home-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(420px, 100%);
+  margin-top: 6px;
+}
+.home-stats {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+.stat-pill {
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 rgba(90, 51, 32, 0.1);
+  font-size: 18px;
+}
+
+/* ----- 地图 ----- */
+.map-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.map-stats { margin-left: auto; padding-right: 56px; font-weight: 800; font-size: 18px; }
+.path {
+  position: relative;
+  max-width: 560px;
+  margin: 8px auto 28px;
+  padding: 10px 0 20px;
+}
+.path:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  bottom: 40px;
+  width: 8px;
+  margin-left: -4px;
+  background: repeating-linear-gradient(180deg, #f6c56a 0 14px, transparent 14px 24px);
+  border-radius: 8px;
+  z-index: 0;
+}
+.lesson-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  width: 86%;
+  min-height: 92px;
+  padding: 12px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+.lesson-node:nth-child(odd) { margin-left: 0; }
+.lesson-node:nth-child(even) { margin-left: 14%; }
+.lesson-node:active { transform: translateY(3px); box-shadow: 0 5px 0 rgba(90, 51, 32, 0.14); }
+.lesson-node.locked-prev {
+  filter: grayscale(0.7);
+  opacity: 0.72;
+  box-shadow: 0 6px 0 rgba(90, 51, 32, 0.08);
+}
+.lesson-node.practice-lock {
+  outline: 4px dashed var(--coral);
+  outline-offset: 2px;
+}
+.lesson-node.done { background: #fffbeb; }
+.node-emoji {
+  width: 64px; height: 64px; min-width: 64px;
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  background: #fff3d0;
+}
+.node-info { flex: 1; min-width: 0; }
+.node-info .num { font-size: 13px; font-weight: 800; color: var(--ink2); }
+.node-info .name { font-size: 20px; font-weight: 800; line-height: 1.2; }
+.node-info .sub { font-size: 13px; color: var(--ink2); margin-top: 2px; }
+.stars-row { letter-spacing: 1px; font-size: 18px; margin-top: 4px; }
+.badge-mini {
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--coral);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+/* ----- 闯关 ----- */
+.quiz-progress {
+  display: flex; gap: 6px; justify-content: center; margin: 4px 0 12px;
+}
+.dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #f0d7b0;
+}
+.dot.on { background: var(--mint); box-shadow: 0 0 0 3px #c8f3d8; }
+.dot.bad { background: var(--coral); }
+.q-prompt {
+  font-size: clamp(22px, 3.4vw, 30px);
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  margin: 6px 0 14px;
+}
+.visual-box {
+  background: #fff;
+  border-radius: 20px;
+  padding: 14px;
+  margin: 0 auto 14px;
+  border: 3px dashed #f3d7a0;
+  overflow-x: auto;
+  max-width: 640px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.choice {
+  min-height: 64px;
+  width: 100%;
+  border: 3px solid #f0d7b0;
+  background: #fff;
+  border-radius: 18px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  box-shadow: 0 5px 0 rgba(90, 51, 32, 0.1);
+  padding: 12px;
+}
+.choice:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(90, 51, 32, 0.1); }
+.choice.good { background: #d8ffe6; border-color: var(--mint-d); }
+.choice.bad { background: #ffe1d8; border-color: var(--coral); }
+.choice-visual { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 18px; }
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 380px;
+  margin: 8px auto 0;
+}
+.key {
+  min-height: 64px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink);
+  box-shadow: 0 5px 0 rgba(90, 51, 32, 0.12);
+}
+.key:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(90, 51, 32, 0.12); }
+.key-ok { background: var(--mint); grid-column: auto; font-size: 22px; }
+.key-del { background: #ffe1c4; font-size: 18px; }
+.answer-screen {
+  max-width: 380px;
+  margin: 0 auto 10px;
+  background: #fff;
+  border-radius: 16px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border: 3px solid #f0d7b0;
+}
+.confused-wrap { max-width: 640px; margin: 16px auto 20px; text-align: center; }
+.hint-line {
+  text-align: center;
+  color: var(--ink2);
+  font-weight: 700;
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .quiz-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .choices { grid-template-columns: 1fr 1fr; }
+}
+
+/* ----- 教具 ----- */
+.shop-banner {
+  background: #fff3c4;
+  border: 3px solid #ffd166;
+  border-radius: 18px;
+  padding: 12px 14px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.shop-banner.practice { background: #ffe4d4; border-color: var(--coral); }
+.tool-panel { max-width: 720px; margin: 0 auto; }
+.tool-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tool-tabs .btn { min-height: 56px; font-size: 15px; padding: 8px 6px; }
+.tool-tabs .btn.on { outline: 4px solid #fff3; filter: brightness(1.05); }
+.tool-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 12px 0;
+}
+.eq-live {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+.tiny { font-size: 14px; color: var(--ink2); font-weight: 700; text-align: center; }
+
+/* 小棒 */
+.sticks-board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 140px;
+  padding: 10px;
+}
+.bundle {
+  width: 44px; height: 120px;
+  background: repeating-linear-gradient(90deg, #e8a05a 0 3px, #f4c07a 3px 6px);
+  border-radius: 8px;
+  position: relative;
+  box-shadow: inset 0 0 0 2px #c67a32;
+}
+.bundle:after {
+  content: "";
+  position: absolute;
+  left: -4px; right: -4px; top: 46%;
+  height: 14px;
+  background: #f6d45a;
+  border-radius: 4px;
+  box-shadow: 0 1px 0 #d7ae2a;
+}
+.stick {
+  width: 10px; height: 100px;
+  background: linear-gradient(90deg, #e39a4c, #f7c27a);
+  border-radius: 4px;
+  box-shadow: inset -2px 0 0 #c67a32;
+}
+.bundle.pop, .stick.pop { animation: popin 0.25s ease; }
+@keyframes popin {
+  from { transform: scale(0.6); opacity: 0.2; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* 方块图 */
+.array-grid {
+  display: grid;
+  gap: 4px;
+  justify-content: center;
+  margin: 10px auto;
+}
+.cell {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  background: var(--sky);
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.12);
+}
+.stepper {
+  display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px;
+}
+
+/* 计数器 */
+.abacus {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px 0;
+}
+.rod-col { text-align: center; }
+.rod-title { font-weight: 800; margin-bottom: 6px; font-size: 16px; }
+.rod {
+  width: 54px;
+  height: 260px;
+  background: #f6e2b8;
+  border-radius: 18px;
+  border: 3px solid #e0c48a;
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding: 8px 0;
+  gap: 3px;
+}
+.rod:before {
+  content: "";
+  position: absolute;
+  top: 8px; bottom: 8px; left: 50%;
+  width: 4px; margin-left: -2px;
+  background: #c9a36a;
+  border-radius: 2px;
+}
+.bead {
+  position: relative;
+  z-index: 1;
+  width: 40px; height: 20px;
+  border-radius: 10px;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.12), 0 1px 0 #fff8;
+}
+.bead.ones { background: #ff9a4a; }
+.bead.tens { background: #6ec3ff; }
+.bead.hundreds { background: #c9a7ff; }
+.bead.in { animation: popin 0.2s ease; }
+
+/* 尺子 */
+.ruler-wrap { overflow-x: auto; padding: 8px 0 16px; }
+.ruler {
+  position: relative;
+  height: 74px;
+  background: #ffe9a8;
+  border: 3px solid #e2c05a;
+  border-radius: 8px;
+  margin-top: 48px;
+}
+.tick {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  background: var(--ink);
+}
+.tick-lab {
+  position: absolute;
+  bottom: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  transform: translateX(-50%);
+}
+.measure-obj {
+  position: absolute;
+  height: 22px;
+  border-radius: 11px;
+  background: linear-gradient(90deg, #ff7a59, #ffb199);
+  top: -34px;
+  box-shadow: 0 2px 0 #d75a3c;
+}
+.measure-obj.pencil {
+  background: linear-gradient(90deg, #f2c14e 0 16px, #7ed39a 16px 100%);
+}
+.pointer {
+  position: absolute;
+  top: -10px;
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 12px solid var(--coral);
+  transform: translateX(-7px);
+}
+
+/* 角 */
+.angle-box { display: flex; justify-content: center; align-items: center; min-height: 180px; position: relative; }
+.triangle-plate {
+  position: absolute;
+  width: 120px; height: 120px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.45s;
+}
+.triangle-plate.show { opacity: 0.85; }
+
+/* 积木 */
+.view-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.sil-grid {
+  display: inline-grid;
+  gap: 3px;
+  padding: 8px;
+  background: #fff;
+  border-radius: 10px;
+  border: 2px solid #f0d7b0;
+}
+.sil-cell {
+  width: 22px; height: 22px; border-radius: 4px; background: transparent;
+}
+.sil-cell.on { background: #5aa0d6; box-shadow: inset 0 -2px 0 #3b7eaf; }
+
+/* 时钟 */
+.clock-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.clock-svg { width: min(260px, 70vw); height: auto; touch-action: none; }
+
+/* ----- 结果 / 弹窗 ----- */
+.result {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding-top: 20px; gap: 12px;
+}
+.star-big { font-size: 48px; letter-spacing: 6px; animation: popin 0.4s ease; }
+.modal {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(70, 40, 20, 0.45);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-card {
+  background: var(--card);
+  border-radius: 28px;
+  padding: 22px 20px 20px;
+  width: min(440px, 100%);
+  box-shadow: 0 16px 0 rgba(90, 51, 32, 0.18);
+  text-align: center;
+  border: 4px solid #ffe09a;
+}
+.modal-card h3 { font-size: 26px; margin-bottom: 8px; }
+.modal-card p { font-size: 18px; font-weight: 700; line-height: 1.5; color: var(--ink2); margin: 8px 0 14px; }
+.modal-actions { display: flex; flex-direction: column; gap: 10px; }
+.badge-unlock {
+  font-size: 56px;
+  animation: popin 0.45s ease;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: #3d2a1c;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 16px;
+  font-weight: 800;
+  z-index: 60;
+  max-width: 90%;
+  text-align: center;
+}
+.toast.good { background: #2e8a57; }
+.shake { animation: shake 0.35s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.workshop-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  max-width: 560px;
+  margin: 12px auto;
+}
+.ws-card {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  min-height: 88px; width: 100%;
+}
+.ws-emoji { font-size: 36px; width: 64px; text-align: center; }
+.achv-list { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.achv-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border-radius: 18px; padding: 12px;
+  box-shadow: 0 5px 0 rgba(90,51,32,0.1);
+}
+@media (min-width: 700px) {
+  .workshop-grid { grid-template-columns: 1fr 1fr; }
+  .choices { grid-template-columns: 1fr 1fr; }
+  .cell { width: 32px; height: 32px; }
+}
+
+</style>
+</head>
+<body>
+  <div id="app">
+    <button type="button" id="btn-mute" class="fab-mute" aria-label="静音">🔊</button>
+    <section id="sc-home" class="screen"></section>
+    <section id="sc-map" class="screen hidden"></section>
+    <section id="sc-achv" class="screen hidden"></section>
+    <section id="sc-quiz" class="screen hidden"></section>
+    <section id="sc-result" class="screen hidden"></section>
+    <section id="sc-workshops" class="screen hidden"></section>
+    <section id="sc-shop" class="screen hidden"></section>
+  </div>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"></div>
+  <noscript>
+    <div style="padding:24px;font-size:22px;text-align:center">请打开浏览器的 JavaScript，才能和豆豆一起闯关哦。</div>
+  </noscript>
+  <script>
+/**
+ * 二年级数学闯关大冒险 — 纯逻辑核心（无 DOM）
+ * 供游戏本体与自动化自检共同使用。
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.MathG2Core = factory();
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  const STORAGE_KEY = "math-g2-adventure-v1";
+  const PRACTICE_GOAL = 2;
+
+  const WORKSHOPS = {
+    sticks: { id: "sticks", name: "小棒工坊", emoji: "🥢", desc: "摆小棒、捆一捆、拆一捆，看懂进位和退位。" },
+    blocks: { id: "blocks", name: "方块图工坊", emoji: "🟦", desc: "摆行列方块，看懂乘法口诀和乘加乘减。" },
+    counter: { id: "counter", name: "计数器工坊", emoji: "🧮", desc: "拨百位、十位、个位的珠子，看懂位值。" },
+    measure: { id: "measure", name: "几何图形与测量台", emoji: "📐", desc: "量尺子、认角、看积木、拨时钟。" },
+  };
+
+  const LESSONS = [
+    { id: 1, title: "尺子量一量", subtitle: "厘米和米，读刻度、换算和比较", workshop: "measure", measureTab: "ruler", emoji: "📏", color: "#6ec3ff" },
+    { id: 2, title: "小棒进位加", subtitle: "100 以内两位数进位加法", workshop: "sticks", emoji: "🥢", color: "#7ed39a" },
+    { id: 3, title: "小棒退位减", subtitle: "100 以内两位数退位减法", workshop: "sticks", emoji: "🎋", color: "#9ad37e" },
+    { id: 4, title: "计数器大闯关", subtitle: "连加连减、加减混合和位值", workshop: "counter", emoji: "🧮", color: "#ffd166" },
+    { id: 5, title: "方块图学乘法", subtitle: "乘法的意义，2～5 的口诀", workshop: "blocks", emoji: "🟦", color: "#c9a7ff" },
+    { id: 6, title: "乘法口诀大升级", subtitle: "6～9 的口诀，乘加乘减", workshop: "blocks", emoji: "🟪", color: "#b08cff" },
+    { id: 7, title: "三角板找角", subtitle: "认识直角、锐角、钝角", workshop: "measure", measureTab: "angle", emoji: "📐", color: "#ff9ec4" },
+    { id: 8, title: "立体图形变魔术", subtitle: "从正面、侧面、上面看积木", workshop: "measure", measureTab: "view", emoji: "🧊", color: "#8ecae6" },
+    { id: 9, title: "时钟小管家", subtitle: "认几时几分，5 分 5 分数", workshop: "measure", measureTab: "clock", emoji: "⏰", color: "#ffb347" },
+    { id: 10, title: "二年级数学总冠军", subtitle: "加减、乘法、几何、测量与时间", workshop: "mixed", emoji: "🏆", color: "#ff6b4a" },
+  ];
+
+  const ENCOURAGE = [
+    "没关系，豆豆也是一点点学会的！",
+    "加油，咱们先动手摆一摆就明白啦！",
+    "搞不懂很正常，先去教具练练手！",
+    "别着急，亲手做一遍就会更清楚～",
+    "你已经很勇敢了！先练一练再回来闯关。",
+  ];
+
+  const PRAISE = [
+    "真棒！豆豆为你鼓掌！",
+    "完全正确，你真会思考！",
+    "太厉害啦，这题被你打败了！",
+    "哇，算得又对又快！",
+    "金牌小脑瓜，继续向前冲！",
+  ];
+
+  function rnd(a, b) {
+    return a + Math.floor(Math.random() * (b - a + 1));
+  }
+  function pick(arr) {
+    return arr[rnd(0, arr.length - 1)];
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+  function ones(n) {
+    return ((n % 10) + 10) % 10;
+  }
+  function tens(n) {
+    return Math.floor(n / 10) % 10;
+  }
+  function clamp(n, a, b) {
+    return Math.max(a, Math.min(b, n));
+  }
+  function norm(x) {
+    return String(x == null ? "" : x).replace(/\s+/g, "").trim();
+  }
+  function isCorrect(input, answer) {
+    return norm(input) === norm(answer);
+  }
+  function uniqueOpts(correct, gen, count) {
+    count = count || 4;
+    const seen = new Set([norm(correct)]);
+    const opts = [correct];
+    let guard = 0;
+    while (opts.length < count && guard++ < 200) {
+      const v = gen();
+      if (v === undefined || v === null || v !== v) continue;
+      const k = norm(v);
+      if (!k || seen.has(k)) continue;
+      seen.add(k);
+      opts.push(v);
+    }
+    if (opts.length < count) {
+      let n = 1;
+      while (opts.length < count && n < 50) {
+        const fallback = typeof correct === "number" ? correct + n : String(correct) + n;
+        if (!seen.has(norm(fallback))) {
+          seen.add(norm(fallback));
+          opts.push(fallback);
+        }
+        n++;
+      }
+    }
+    return shuffle(opts);
+  }
+
+  function qChoice(cfg) {
+    return {
+      kind: "choice",
+      prompt: cfg.prompt,
+      answer: String(cfg.answer),
+      options: cfg.options.map(String),
+      visual: cfg.visual || null,
+      hint: cfg.hint || "",
+      practiceKind: cfg.practiceKind,
+      practiceTab: cfg.practiceTab || null,
+      concept: cfg.concept || "",
+    };
+  }
+  function qInput(cfg) {
+    return {
+      kind: "input",
+      prompt: cfg.prompt,
+      answer: String(cfg.answer),
+      options: null,
+      visual: cfg.visual || null,
+      hint: cfg.hint || "",
+      practiceKind: cfg.practiceKind,
+      practiceTab: cfg.practiceTab || null,
+      concept: cfg.concept || "",
+      unit: cfg.unit || "",
+    };
+  }
+
+  /* ---------- 视觉描述（纯数据，由 UI 渲染） ---------- */
+  function visRuler(lenCm, startAt) {
+    startAt = startAt || 0;
+    return { type: "ruler", startAt: startAt, endAt: startAt + lenCm, length: lenCm };
+  }
+  function visAngle(deg) {
+    return { type: "angle", deg: deg };
+  }
+  function visClock(h, m) {
+    return { type: "clock", hour: h, minute: m };
+  }
+  function visSticks(n) {
+    return { type: "sticks", value: n, bundles: Math.floor(n / 10), singles: n % 10 };
+  }
+  function visCounter(n) {
+    const h = Math.floor(n / 100);
+    const t = Math.floor(n / 10) % 10;
+    const o = n % 10;
+    return { type: "counter", value: n, hundreds: h, tens: t, ones: o };
+  }
+  function visArray(rows, cols) {
+    return { type: "array", rows: rows, cols: cols };
+  }
+  function visViews(shape, highlight) {
+    return { type: "views", shape: shape, highlight: highlight || null };
+  }
+
+  /* 积木造型：坐标 [x, y, z]，y 为高度 */
+  const SHAPES = {
+    stairs: { name: "小楼梯", blocks: [[0,0,0],[1,0,0],[2,0,0],[1,1,0],[2,1,0],[2,2,0]] },
+    wall: { name: "小墙", blocks: [[0,0,0],[1,0,0],[2,0,0],[0,1,0],[1,1,0],[2,1,0]] },
+    chair: { name: "小椅子", blocks: [[0,0,0],[0,1,0],[0,2,0],[1,0,0],[2,0,0]] },
+    corner: { name: "弯弯角", blocks: [[0,0,0],[1,0,0],[0,0,1],[0,1,0]] },
+    tower: { name: "小塔", blocks: [[0,0,0],[0,1,0],[0,2,0],[1,0,0]] },
+    L: { name: "L 积木", blocks: [[0,0,0],[0,1,0],[0,2,0],[1,0,0]] },
+    plus: { name: "丁字形", blocks: [[1,0,0],[0,0,1],[1,0,1],[2,0,1],[1,1,1]] },
+    step2: { name: "两级台阶", blocks: [[0,0,0],[1,0,0],[1,1,0]] },
+  };
+  const SHAPE_KEYS = Object.keys(SHAPES);
+
+  function silhouette(blocks, axis) {
+    const cells = {};
+    let maxA = 0, maxB = 0;
+    for (let i = 0; i < blocks.length; i++) {
+      const x = blocks[i][0], y = blocks[i][1], z = blocks[i][2];
+      let a, b;
+      if (axis === "front") { a = x; b = y; }
+      else if (axis === "side") { a = z; b = y; }
+      else { a = x; b = z; }
+      cells[a + "," + b] = true;
+      if (a > maxA) maxA = a;
+      if (b > maxB) maxB = b;
+    }
+    return { cells: cells, w: maxA + 1, h: maxB + 1, axis: axis };
+  }
+  function silKey(sil) {
+    const keys = Object.keys(sil.cells).sort();
+    return sil.w + "x" + sil.h + ":" + keys.join(";");
+  }
+  function viewsOf(shape) {
+    const b = SHAPES[shape].blocks;
+    return {
+      front: silhouette(b, "front"),
+      side: silhouette(b, "side"),
+      top: silhouette(b, "top"),
+    };
+  }
+
+  /* ---------- 出题 ---------- */
+  function genLesson1() {
+    const typ = pick(["read0", "readOff", "convert", "compare", "which"]);
+    if (typ === "read0") {
+      const len = rnd(2, 10);
+      return qChoice({
+        prompt: "小虫从尺子的 0 刻度爬到箭头的位置，它爬了多少厘米？",
+        answer: len + "厘米",
+        options: uniqueOpts(len + "厘米", function () { return rnd(1, 12) + "厘米"; }),
+        visual: visRuler(len, 0),
+        hint: "从 0 开始量，箭头指着几就是几厘米。",
+        practiceKind: "measure",
+        practiceTab: "ruler",
+        concept: "ruler",
+      });
+    }
+    if (typ === "readOff") {
+      const start = rnd(1, 4);
+      const len = rnd(3, 8);
+      return qChoice({
+        prompt: "彩带的一头在 " + start + " 厘米，另一头在 " + (start + len) + " 厘米。彩带长多少厘米？",
+        answer: String(len),
+        options: uniqueOpts(String(len), function () { return String(rnd(2, 12)); }),
+        visual: visRuler(len, start),
+        hint: "不是从 0 开始时，要用右边的刻度减去左边的刻度。",
+        practiceKind: "measure",
+        practiceTab: "ruler",
+        concept: "ruler",
+      });
+    }
+    if (typ === "convert") {
+      const meters = pick([1, 2, 3, 4, 5]);
+      const dir = pick(["m2cm", "cm2m"]);
+      if (dir === "m2cm") {
+        return qChoice({
+          prompt: meters + " 米等于多少厘米？",
+          answer: String(meters * 100),
+          options: uniqueOpts(String(meters * 100), function () {
+            return String(pick([meters * 10, meters * 100 + 10, meters, (meters + 1) * 100, meters * 20]));
+          }),
+          hint: "1 米 = 100 厘米，记住这个好朋友！",
+          practiceKind: "measure",
+          practiceTab: "ruler",
+          concept: "convert",
+        });
+      }
+      return qChoice({
+        prompt: meters * 100 + " 厘米等于多少米？",
+        answer: String(meters),
+        options: uniqueOpts(String(meters), function () { return String(rnd(1, 8)); }),
+        hint: "100 厘米就是 1 米。看看有几个 100 厘米。",
+        practiceKind: "measure",
+        practiceTab: "ruler",
+        concept: "convert",
+      });
+    }
+    if (typ === "compare") {
+      const m = rnd(1, 3);
+      const cm = pick([m * 100 - 20, m * 100 - 50, m * 100 + 20, m * 100 + 40, 80, 120, 150, 250]);
+      const left = m + "米";
+      const right = cm + "厘米";
+      const leftCm = m * 100;
+      let ans, prompt;
+      if (leftCm > cm) { ans = left; prompt = "谁更长？"; }
+      else if (leftCm < cm) { ans = right; prompt = "谁更长？"; }
+      else { ans = "一样长"; prompt = "它们谁更长？"; }
+      const opts = leftCm === cm ? [left, right, "一样长"] : uniqueOpts(ans, function () {
+        return pick([left, right, "一样长", (m + 1) + "米", (cm + 10) + "厘米"]);
+      }, 3);
+      if (opts.indexOf(ans) < 0) opts[0] = ans;
+      return qChoice({
+        prompt: left + " 和 " + right + "，" + prompt,
+        answer: ans,
+        options: opts,
+        hint: "先统一成厘米再比：1 米 = 100 厘米。",
+        practiceKind: "measure",
+        practiceTab: "ruler",
+        concept: "compare",
+      });
+    }
+    const a = rnd(3, 9);
+    const b = rnd(3, 9);
+    if (a === b) return genLesson1();
+    const longer = a > b ? "左边的铅笔" : "右边的蜡笔";
+    return qChoice({
+      prompt: "左边铅笔长 " + a + " 厘米，右边蜡笔长 " + b + " 厘米。哪一支更长？",
+      answer: longer,
+      options: shuffle(["左边的铅笔", "右边的蜡笔", "一样长"]),
+      hint: "厘米数更大的那一支更长。",
+      practiceKind: "measure",
+      practiceTab: "ruler",
+      concept: "compare",
+    });
+  }
+
+  function genCarryAdd() {
+    let a, b, guard = 0;
+    do {
+      a = rnd(15, 79);
+      b = rnd(13, 89 - a);
+      guard++;
+    } while ((ones(a) + ones(b) < 10 || a + b > 100 || b < 11) && guard < 80);
+    if (ones(a) + ones(b) < 10) {
+      a = 28; b = 37;
+    }
+    return { a: a, b: b, s: a + b };
+  }
+  function genBorrowSub() {
+    let a, b, guard = 0;
+    do {
+      a = rnd(21, 98);
+      b = rnd(12, a - 1);
+      guard++;
+    } while ((ones(a) >= ones(b) || b < 10) && guard < 80);
+    if (ones(a) >= ones(b)) {
+      a = 52; b = 28;
+    }
+    return { a: a, b: b, d: a - b };
+  }
+
+  function genLesson2() {
+    const t = genCarryAdd();
+    const typ = pick(["plain", "plain", "word", "visual"]);
+    if (typ === "word") {
+      const names = ["小熊", "小猫", "豆豆", "悦悦", "奥哥"];
+      const items = ["颗糖", "支铅笔", "张贴纸", "本图画书", "个气球"];
+      const who = pick(names);
+      const item = pick(items);
+      return qInput({
+        prompt: who + "先有 " + t.a + " " + item + "，又得到 " + t.b + " " + item + "。现在一共有多少" + item.replace(/^[^\u4e00-\u9fff]+/, "") + "？",
+        answer: String(t.s),
+        hint: "个位满 10 要向十位进 1。可以用小棒先摆一摆。",
+        practiceKind: "sticks",
+        concept: "carry-add",
+        visual: { type: "eq", text: t.a + " + " + t.b + " = ？" },
+      });
+    }
+    if (typ === "visual") {
+      return qInput({
+        prompt: "看看小棒，算一算一共有多少根？（个位满 10 要捆成一捆）",
+        answer: String(t.s),
+        visual: { type: "sticks-add", a: t.a, b: t.b },
+        hint: "先数整捆，再数单根。单根满 10 要再捆成一捆。",
+        practiceKind: "sticks",
+        concept: "carry-add",
+      });
+    }
+    return qChoice({
+      prompt: t.a + " + " + t.b + " = ？",
+      answer: String(t.s),
+      options: uniqueOpts(String(t.s), function () {
+        return String(pick([t.s + 10, t.s - 10, t.s + 1, t.s - 1, t.a + t.b - 9, t.a + ones(t.b)]));
+      }),
+      visual: { type: "eq", text: t.a + " + " + t.b },
+      hint: "个位上的数加在一起满 10，要向十位进 1。",
+      practiceKind: "sticks",
+      concept: "carry-add",
+    });
+  }
+
+  function genLesson3() {
+    const t = genBorrowSub();
+    const typ = pick(["plain", "plain", "word", "visual"]);
+    if (typ === "word") {
+      const who = pick(["小兔", "小鸟", "豆豆", "悦悦", "奥哥"]);
+      const item = pick(["颗草莓", "张卡片", "面小旗", "块积木"]);
+      return qInput({
+        prompt: who + "有 " + t.a + item + "，用掉了 " + t.b + item + "。还剩多少？",
+        answer: String(t.d),
+        hint: "个位不够减时，要从十位借 1，借来的 1 个十就是 10 个一。",
+        practiceKind: "sticks",
+        concept: "borrow-sub",
+        visual: { type: "eq", text: t.a + " − " + t.b + " = ？" },
+      });
+    }
+    if (typ === "visual") {
+      return qInput({
+        prompt: "从这些小棒里拿走一部分。个位不够减时，要先拆开一捆。还剩多少根？",
+        answer: String(t.d),
+        visual: { type: "sticks-sub", a: t.a, b: t.b },
+        hint: "先看个位够不够减，不够就拆开一捆变成 10 根。",
+        practiceKind: "sticks",
+        concept: "borrow-sub",
+      });
+    }
+    return qChoice({
+      prompt: t.a + " − " + t.b + " = ？",
+      answer: String(t.d),
+      options: uniqueOpts(String(t.d), function () {
+        return String(pick([t.d + 10, t.d - 10, t.d + 1, t.d - 1, t.a - ones(t.b), Math.abs(ones(t.a) - ones(t.b)) + tens(t.a) * 10]));
+      }),
+      visual: { type: "eq", text: t.a + " − " + t.b },
+      hint: "个位不够减，就从十位借 1 当 10。",
+      practiceKind: "sticks",
+      concept: "borrow-sub",
+    });
+  }
+
+  function genLesson4() {
+    const typ = pick(["place", "placevis", "add3", "sub3", "mix", "read"]);
+    if (typ === "place") {
+      const t = rnd(1, 9);
+      const o = rnd(0, 9);
+      const h = pick([0, 0, 0, 1]);
+      const n = h * 100 + t * 10 + o;
+      const prompt = h
+        ? h + " 个百、" + t + " 个十和 " + o + " 个一，合起来是多少？"
+        : t + " 个十和 " + o + " 个一，合起来是多少？";
+      return qInput({
+        prompt: prompt,
+        answer: String(n),
+        hint: "一个十是 10，一个百是 100。把它们加起来。",
+        practiceKind: "counter",
+        concept: "place",
+        visual: visCounter(n),
+      });
+    }
+    if (typ === "placevis" || typ === "read") {
+      const n = rnd(11, 99);
+      return qChoice({
+        prompt: "计数器上拨的是多少？",
+        answer: String(n),
+        options: uniqueOpts(String(n), function () {
+          return String(pick([n + 10, n - 10, n + 1, n - 1, ones(n) * 10 + tens(n), n + 9]));
+        }),
+        visual: visCounter(n),
+        hint: "先看十位有几颗珠，再看个位有几颗珠。",
+        practiceKind: "counter",
+        concept: "place",
+      });
+    }
+    if (typ === "add3") {
+      let a = rnd(12, 40), b = rnd(11, 30), c = rnd(5, 20);
+      if (a + b + c > 100) { c = 5; }
+      const s = a + b + c;
+      return qInput({
+        prompt: a + " + " + b + " + " + c + " = ？",
+        answer: String(s),
+        hint: "可以先算前两个数的和，再加第三个数。注意进位。",
+        practiceKind: "counter",
+        concept: "add-chain",
+        visual: { type: "eq", text: a + " + " + b + " + " + c },
+      });
+    }
+    if (typ === "sub3") {
+      let a = rnd(60, 99), b = rnd(11, 25), c = rnd(6, 20);
+      if (a - b - c < 0) c = 5;
+      const d = a - b - c;
+      return qInput({
+        prompt: a + " − " + b + " − " + c + " = ？",
+        answer: String(d),
+        hint: "从左往右，先减第一个，再减第二个。个位不够就借位。",
+        practiceKind: "counter",
+        concept: "sub-chain",
+        visual: { type: "eq", text: a + " − " + b + " − " + c },
+      });
+    }
+    const a = rnd(20, 60);
+    const b = rnd(11, 30);
+    const c = rnd(6, 20);
+    const s = a + b - c;
+    if (s < 0 || s > 100) return genLesson4();
+    return qInput({
+      prompt: a + " + " + b + " − " + c + " = ？",
+      answer: String(s),
+      hint: "先算加法，再算减法。可以在计数器上先加再减。",
+      practiceKind: "counter",
+      concept: "mix",
+      visual: { type: "eq", text: a + " + " + b + " − " + c },
+    });
+  }
+
+  function genLesson5() {
+    const typ = pick(["meaning", "array", "table", "addform", "word"]);
+    const a = rnd(2, 5);
+    const b = rnd(2, 9);
+    const p = a * b;
+    if (typ === "meaning") {
+      return qChoice({
+        prompt: a + " 个 " + b + " 相加，写成乘法算式是哪一个？",
+        answer: a + "×" + b + "=" + p,
+        options: uniqueOpts(a + "×" + b + "=" + p, function () {
+          const x = rnd(2, 5), y = rnd(2, 9);
+          return x + "×" + y + "=" + x * y;
+        }),
+        hint: "几个几相加，就可以写成乘法。前面是个数，后面是每份的数。",
+        practiceKind: "blocks",
+        concept: "meaning",
+        visual: visArray(a, b),
+      });
+    }
+    if (typ === "array") {
+      return qInput({
+        prompt: "方块图有 " + a + " 行 " + b + " 列，一共有多少个方块？",
+        answer: String(p),
+        visual: visArray(a, b),
+        hint: "行数乘列数就是总数。也可以一行一行地加。",
+        practiceKind: "blocks",
+        concept: "array",
+      });
+    }
+    if (typ === "addform") {
+      const parts = [];
+      for (let i = 0; i < a; i++) parts.push(String(b));
+      return qChoice({
+        prompt: parts.join(" + ") + " = ？ 用乘法算一算。",
+        answer: String(p),
+        options: uniqueOpts(String(p), function () { return String(pick([p + a, p - a, a + b, p + 1, a * (b + 1)])); }),
+        hint: a + " 个 " + b + " 就是 " + a + " × " + b + "。",
+        practiceKind: "blocks",
+        concept: "meaning",
+        visual: visArray(a, b),
+      });
+    }
+    if (typ === "word") {
+      const item = pick(["颗草莓", "面小旗", "朵小花", "辆小车"]);
+      return qInput({
+        prompt: "每盒有 " + b + item + "，有 " + a + " 盒。一共有多少？",
+        answer: String(p),
+        hint: "每盒同样多，用乘法算得又对又快。",
+        practiceKind: "blocks",
+        concept: "table",
+        visual: { type: "eq", text: a + " × " + b + " = ？" },
+      });
+    }
+    return qChoice({
+      prompt: a + " × " + b + " = ？",
+      answer: String(p),
+      options: uniqueOpts(String(p), function () { return String(pick([p + a, p - a, p + b, p + 1, p - 1, a + b, a * (b + 1)])); }),
+      hint: "想一想 " + a + " 的乘法口诀。也可以摆方块图数一数。",
+      practiceKind: "blocks",
+      concept: "table",
+      visual: visArray(a, b),
+    });
+  }
+
+  function genLesson6() {
+    const typ = pick(["table", "table", "muladd", "mulsub", "fill", "word"]);
+    const a = rnd(6, 9);
+    const b = rnd(2, 9);
+    const p = a * b;
+    if (typ === "muladd") {
+      const c = rnd(2, 9);
+      const s = p + c;
+      return qInput({
+        prompt: a + " × " + b + " + " + c + " = ？",
+        answer: String(s),
+        hint: "先算乘法，再把后面的数加上去。",
+        practiceKind: "blocks",
+        concept: "muladd",
+        visual: { type: "eq", text: a + " × " + b + " + " + c },
+      });
+    }
+    if (typ === "mulsub") {
+      const c = rnd(1, Math.min(9, p - 1));
+      const s = p - c;
+      return qInput({
+        prompt: a + " × " + b + " − " + c + " = ？",
+        answer: String(s),
+        hint: "先算乘法，再减去后面的数。",
+        practiceKind: "blocks",
+        concept: "mulsub",
+        visual: { type: "eq", text: a + " × " + b + " − " + c },
+      });
+    }
+    if (typ === "fill") {
+      return qChoice({
+        prompt: a + " × □ = " + p + "，方框里应填几？",
+        answer: String(b),
+        options: uniqueOpts(String(b), function () { return String(rnd(2, 9)); }),
+        hint: "想一想 " + a + " 的乘法口诀，哪一句得数是 " + p + "？",
+        practiceKind: "blocks",
+        concept: "table",
+        visual: { type: "eq", text: a + " × □ = " + p },
+      });
+    }
+    if (typ === "word") {
+      const item = pick(["人", "颗星", "本练习本", "个座位"]);
+      return qInput({
+        prompt: "每排有 " + b + " 个" + item + "，有 " + a + " 排。一共有多少？",
+        answer: String(p),
+        hint: "用 " + a + " 的口诀来算。",
+        practiceKind: "blocks",
+        concept: "table",
+      });
+    }
+    return qChoice({
+      prompt: a + " × " + b + " = ？",
+      answer: String(p),
+      options: uniqueOpts(String(p), function () { return String(pick([p + a, p - a, p + b, p + 1, a * (b === 9 ? 8 : b + 1), a + b])); }),
+      hint: "背一背 " + a + " 的乘法口诀，也可以摆方块图。",
+      practiceKind: "blocks",
+      concept: "table",
+      visual: visArray(Math.min(a, 6), b),
+    });
+  }
+
+  function angleName(deg) {
+    if (deg === 90) return "直角";
+    if (deg < 90) return "锐角";
+    return "钝角";
+  }
+
+  function genLesson7() {
+    const typ = pick(["name", "name", "pick", "count", "compare"]);
+    if (typ === "name") {
+      const deg = pick([30, 40, 45, 50, 60, 70, 90, 90, 90, 110, 120, 135, 150]);
+      return qChoice({
+        prompt: "看一看这个角，它是什么角？",
+        answer: angleName(deg),
+        options: shuffle(["锐角", "直角", "钝角"]),
+        visual: visAngle(deg),
+        hint: "比直角小的是锐角，比直角大的是钝角。用三角板的直角比一比。",
+        practiceKind: "measure",
+        practiceTab: "angle",
+        concept: "angle",
+      });
+    }
+    if (typ === "pick") {
+      const target = pick(["锐角", "直角", "钝角"]);
+      const degs = shuffle([45, 90, 130]);
+      const figures = [
+        { name: "图A", deg: degs[0] },
+        { name: "图B", deg: degs[1] },
+        { name: "图C", deg: degs[2] },
+      ];
+      const ansFig = figures.filter(function (f) { return angleName(f.deg) === target; })[0];
+      return qChoice({
+        prompt: "下面哪一张图是" + target + "？",
+        answer: ansFig.name,
+        options: ["图A", "图B", "图C"],
+        visual: { type: "angle-pick", figures: figures, target: target },
+        hint: "三角板那只方方的角就是直角，用它来比一比。",
+        practiceKind: "measure",
+        practiceTab: "angle",
+        concept: "angle",
+      });
+    }
+    if (typ === "compare") {
+      const deg = pick([40, 50, 60, 120, 135, 150]);
+      const ans = deg < 90 ? "比直角小" : "比直角大";
+      return qChoice({
+        prompt: "把三角板的直角靠上去比一比，这个角怎么样？",
+        answer: ans,
+        options: shuffle(["比直角小", "和直角一样大", "比直角大"]),
+        visual: visAngle(deg),
+        hint: "三角板的直角像一个小正方形的角。",
+        practiceKind: "measure",
+        practiceTab: "angle",
+        concept: "angle",
+      });
+    }
+    const shape = pick(["triangle", "rect", "square", "quad"]);
+    const counts = { triangle: { all: 3, right: pick([0, 1]), name: "三角形" }, rect: { all: 4, right: 4, name: "长方形" }, square: { all: 4, right: 4, name: "正方形" }, quad: { all: 4, right: 1, name: "四边形" } };
+    const info = counts[shape];
+    const askRight = pick([true, false]);
+    if (askRight) {
+      return qChoice({
+        prompt: "这个" + info.name + "里有几个直角？",
+        answer: String(info.right),
+        options: uniqueOpts(String(info.right), function () { return String(rnd(0, 4)); }),
+        visual: { type: "shape-angles", shape: shape, right: info.right },
+        hint: "直角看起来是方方正正的。用三角板去对一对。",
+        practiceKind: "measure",
+        practiceTab: "angle",
+        concept: "angle-count",
+      });
+    }
+    return qChoice({
+      prompt: "这个" + info.name + "一共有几个角？",
+      answer: String(info.all),
+      options: uniqueOpts(String(info.all), function () { return String(rnd(2, 6)); }),
+      visual: { type: "shape-angles", shape: shape, right: info.right },
+      hint: "一个一个数，每个尖尖的地方就是一个角。",
+      practiceKind: "measure",
+      practiceTab: "angle",
+      concept: "angle-count",
+    });
+  }
+
+  function genLesson8() {
+    const typ = pick(["view", "view", "count", "sym", "compose"]);
+    if (typ === "view") {
+      const key = pick(SHAPE_KEYS);
+      const which = pick(["front", "side", "top"]);
+      const label = { front: "正面", side: "侧面", top: "上面" }[which];
+      const views = viewsOf(key);
+      const correct = silKey(views[which]);
+      const others = ["front", "side", "top"].filter(function (k) { return k !== which; });
+      let optKeys = [correct];
+      others.forEach(function (k) {
+        const sk = silKey(views[k]);
+        if (optKeys.indexOf(sk) < 0) optKeys.push(sk);
+      });
+      const decoyShape = pick(SHAPE_KEYS.filter(function (k) { return k !== key; }));
+      const decoy = viewsOf(decoyShape);
+      ["front", "side", "top"].forEach(function (k) {
+        const sk = silKey(decoy[k]);
+        if (optKeys.indexOf(sk) < 0) optKeys.push(sk);
+      });
+      optKeys = optKeys.slice(0, 4);
+      if (optKeys.indexOf(correct) < 0) optKeys[0] = correct;
+      return qChoice({
+        prompt: "下面是一组积木。从" + label + "看，哪一张图是对的？",
+        answer: correct,
+        options: shuffle(optKeys),
+        visual: visViews(key, which),
+        hint: "正面是面对面看，侧面是从旁边看，上面是低头看。",
+        practiceKind: "measure",
+        practiceTab: "view",
+        concept: "view",
+        optionVisuals: optKeys.reduce(function (acc, k) {
+          acc[k] = { type: "sil", key: k };
+          return acc;
+        }, {}),
+        shapeKey: key,
+        viewName: which,
+      });
+    }
+    if (typ === "count") {
+      const key = pick(SHAPE_KEYS);
+      const n = SHAPES[key].blocks.length;
+      return qInput({
+        prompt: "这堆积木一共用了多少块小正方体？",
+        answer: String(n),
+        visual: visViews(key, null),
+        hint: "一层一层数，被挡住的积木也要算进去。",
+        practiceKind: "measure",
+        practiceTab: "view",
+        concept: "view-count",
+        shapeKey: key,
+      });
+    }
+    if (typ === "compose") {
+      return qChoice({
+        prompt: "两个完全一样的直角三角形，可以拼成下面哪一种图形？",
+        answer: "长方形",
+        options: shuffle(["长方形", "五边形", "圆形"]),
+        visual: { type: "compose-tri" },
+        hint: "把两条斜边对在一起，试试看。",
+        practiceKind: "measure",
+        practiceTab: "view",
+        concept: "compose",
+      });
+    }
+    const left = pick([[1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0], [1, 0, 0, 1], [0, 1, 1, 0]]);
+    const correctRight = [left[1], left[0], left[3], left[2]];
+    let wrongB = [left[0], left[1], left[2], left[3]];
+    let wrongC = correctRight.map(function (x) { return 1 - x; });
+    if (wrongB.join() === correctRight.join()) wrongB = [1 - left[0], left[1], 1 - left[2], left[3]];
+    if (wrongC.join() === correctRight.join()) wrongC = [left[0], 1 - left[1], left[2], 1 - left[3]];
+    const grids = shuffle([correctRight, wrongB, wrongC]);
+    const figures = [
+      { name: "图A", right: grids[0] },
+      { name: "图B", right: grids[1] },
+      { name: "图C", right: grids[2] },
+    ];
+    const ansFig = figures.filter(function (f) { return f.right.join() === correctRight.join(); })[0];
+    return qChoice({
+      prompt: "左边已经涂好了，怎样补右边才能左右对称？",
+      answer: ansFig.name,
+      options: ["图A", "图B", "图C"],
+      visual: { type: "symmetry", left: left, figures: figures },
+      hint: "对称就像照镜子，左右要能对上。",
+      practiceKind: "measure",
+      practiceTab: "view",
+      concept: "symmetry",
+    });
+  }
+
+  function fmtTime(h, m) {
+    return h + "时" + (m < 10 ? "0" + m : m) + "分";
+  }
+  function addMinutes(h, m, add) {
+    let tot = h * 60 + m + add;
+    tot = ((tot % (12 * 60)) + 12 * 60) % (12 * 60);
+    if (tot === 0) return { h: 12, m: 0 };
+    let hh = Math.floor(tot / 60);
+    if (hh === 0) hh = 12;
+    return { h: hh, m: tot % 60 };
+  }
+
+  function genLesson9() {
+    const typ = pick(["read", "read", "five", "elapsed", "word"]);
+    const h = rnd(1, 12);
+    const m = pick([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]);
+    if (typ === "read") {
+      return qChoice({
+        prompt: "现在是几时几分？",
+        answer: fmtTime(h, m),
+        options: uniqueOpts(fmtTime(h, m), function () {
+          const d = pick([-15, -10, -5, 5, 10, 15, 20, 30]);
+          const t = addMinutes(h, m, d);
+          return fmtTime(t.h, t.m);
+        }),
+        visual: visClock(h, m),
+        hint: "短针指着时，长针指着分。长针每走一大格是 5 分钟。",
+        practiceKind: "measure",
+        practiceTab: "clock",
+        concept: "clock",
+      });
+    }
+    if (typ === "five") {
+      const jumps = rnd(2, 8);
+      return qChoice({
+        prompt: "长针从 12 走到 " + jumps + "，过了多少分钟？",
+        answer: String(jumps * 5),
+        options: uniqueOpts(String(jumps * 5), function () { return String(pick([jumps, jumps * 10, (jumps + 1) * 5, (jumps - 1) * 5, 60 - jumps * 5])); }),
+        hint: "长针每走一个数字，就是 5 分钟。",
+        practiceKind: "measure",
+        practiceTab: "clock",
+        concept: "clock-five",
+        visual: visClock(12, jumps * 5 % 60),
+      });
+    }
+    const add = pick([5, 10, 15, 20, 25, 30]);
+    const t2 = addMinutes(h, m, add);
+    if (typ === "word") {
+      const act = pick(["做口算", "读绘本", "踢毽子", "画画"]);
+      return qChoice({
+        prompt: "豆豆 " + fmtTime(h, m) + " 开始" + act + "，过了 " + add + " 分钟结束。结束时是几时几分？",
+        answer: fmtTime(t2.h, t2.m),
+        options: uniqueOpts(fmtTime(t2.h, t2.m), function () {
+          const d = pick([-10, -5, 5, 10, 15, add]);
+          const t = addMinutes(h, m, d === add ? add + 10 : d);
+          return fmtTime(t.h, t.m);
+        }),
+        hint: "分针 5 分 5 分地加。满 60 分钟就要向时针进 1 小时。",
+        practiceKind: "measure",
+        practiceTab: "clock",
+        concept: "elapsed",
+        visual: visClock(h, m),
+      });
+    }
+    return qChoice({
+      prompt: fmtTime(h, m) + " 再过 " + add + " 分钟，是几时几分？",
+      answer: fmtTime(t2.h, t2.m),
+      options: uniqueOpts(fmtTime(t2.h, t2.m), function () {
+        const t = addMinutes(h, m, pick([-10, -5, 5, 10, 15, add + 5, add + 10]));
+        return fmtTime(t.h, t.m);
+      }),
+      hint: "把分钟加起来，如果到了 60 分，就要进 1 小时。",
+      practiceKind: "measure",
+      practiceTab: "clock",
+      concept: "elapsed",
+      visual: visClock(h, m),
+    });
+  }
+
+  function genLesson10() {
+    const gens = [genLesson1, genLesson2, genLesson3, genLesson4, genLesson5, genLesson6, genLesson7, genLesson8, genLesson9];
+    return pick(gens)();
+  }
+
+  const GENERATORS = {
+    1: genLesson1,
+    2: genLesson2,
+    3: genLesson3,
+    4: genLesson4,
+    5: genLesson5,
+    6: genLesson6,
+    7: genLesson7,
+    8: genLesson8,
+    9: genLesson9,
+    10: genLesson10,
+  };
+
+  function validateQuestion(q, lessonId) {
+    const issues = [];
+    if (!q || typeof q !== "object") return ["题目不是对象"];
+    if (!q.prompt) issues.push("缺少题干");
+    if (q.answer === undefined || q.answer === null || norm(q.answer) === "" || norm(q.answer) === "NaN" || norm(q.answer) === "undefined") {
+      issues.push("答案非法: " + q.answer);
+    }
+    if (String(q.answer).indexOf("NaN") >= 0) issues.push("答案含 NaN");
+    if (q.kind === "choice") {
+      if (!q.options || q.options.length < 2) issues.push("选项不足");
+      else {
+        const hits = q.options.filter(function (o) { return isCorrect(o, q.answer); });
+        if (hits.length !== 1) issues.push("正确答案在选项中的数量为 " + hits.length + "（应为 1）");
+        const set = new Set(q.options.map(norm));
+        if (set.size !== q.options.length) issues.push("选项有重复");
+      }
+    }
+    if (!q.practiceKind) issues.push("缺少 practiceKind");
+    if (lessonId && lessonId !== 10) {
+      const ws = LESSONS[lessonId - 1].workshop;
+      if (ws !== "mixed" && q.practiceKind !== ws) issues.push("教具不匹配课时: " + q.practiceKind + " vs " + ws);
+    }
+    return issues;
+  }
+
+  function generateLessonQuestions(lessonId, count) {
+    count = count || 5;
+    const gen = GENERATORS[lessonId];
+    if (!gen) throw new Error("没有这一课: " + lessonId);
+    const out = [];
+    let guard = 0;
+    while (out.length < count && guard++ < 80) {
+      const q = gen();
+      const issues = validateQuestion(q, lessonId);
+      if (issues.length) continue;
+      const sig = q.prompt + "|" + q.answer;
+      if (out.some(function (x) { return x.prompt + "|" + x.answer === sig; })) continue;
+      q.lessonId = lessonId;
+      q.id = "L" + lessonId + "Q" + (out.length + 1) + "-" + Math.random().toString(36).slice(2, 7);
+      out.push(q);
+    }
+    if (out.length < count) {
+      throw new Error("第" + lessonId + "课题目生成不足: " + out.length);
+    }
+    return out;
+  }
+
+  /* ---------- 教具练习题 ---------- */
+  function genPractice(kind, tab, concept) {
+    tab = tab || null;
+    concept = concept || "";
+    if (kind === "sticks") {
+      if (concept === "borrow-sub" || pick([true, false]) === false && concept !== "carry-add") {
+        if (concept === "borrow-sub") {
+          const t = genBorrowSub();
+          return {
+            kind: "sticks",
+            mode: "set",
+            prompt: "个位不够减时要拆开一捆。请先摆出 " + t.a + "，再想办法表示 " + t.a + " − " + t.b + " 的差。最后让小棒总数等于差。",
+            startBundles: Math.floor(t.a / 10),
+            startSingles: t.a % 10,
+            targetBundles: Math.floor(t.d / 10),
+            targetSingles: t.d % 10,
+            targetValue: t.d,
+            explain: t.a + " − " + t.b + " = " + t.d,
+          };
+        }
+      }
+      if (concept === "carry-add" || pick([true, false])) {
+        const t = genCarryAdd();
+        return {
+          kind: "sticks",
+          mode: "set",
+          prompt: "请用小棒摆出 " + t.a + " + " + t.b + " 的和。个位满 10 根要捆成一捆哦！",
+          startBundles: 0,
+          startSingles: 0,
+          targetBundles: Math.floor(t.s / 10),
+          targetSingles: t.s % 10,
+          targetValue: t.s,
+          explain: t.a + " + " + t.b + " = " + t.s,
+        };
+      }
+      const n = rnd(14, 86);
+      return {
+        kind: "sticks",
+        mode: "set",
+        prompt: "请摆出 " + n + "。可以用整捆和小棒，满 10 根要捆成一捆。",
+        startBundles: pick([0, 1]),
+        startSingles: rnd(0, 8),
+        targetBundles: Math.floor(n / 10),
+        targetSingles: n % 10,
+        targetValue: n,
+        explain: Math.floor(n / 10) + " 捆 + " + (n % 10) + " 根 = " + n,
+      };
+    }
+    if (kind === "blocks") {
+      let r, c;
+      if (concept === "muladd" || concept === "mulsub" || concept === "table") {
+        r = rnd(2, 6);
+        c = rnd(2, 9);
+      } else {
+        r = rnd(2, 5);
+        c = rnd(2, 8);
+      }
+      return {
+        kind: "blocks",
+        mode: "array",
+        prompt: "请摆出 " + r + " 行 " + c + " 列的方块图，看一看 " + r + " 个 " + c + " 是多少。",
+        targetRows: r,
+        targetCols: c,
+        targetValue: r * c,
+        explain: r + " × " + c + " = " + r * c,
+      };
+    }
+    if (kind === "counter") {
+      const n = concept === "place" ? rnd(20, 99) : rnd(16, 96);
+      return {
+        kind: "counter",
+        mode: "set",
+        prompt: "请在计数器上拨出 " + n + "。个位满 10 会向前一位进 1 颗珠哦！",
+        startValue: pick([0, 10, 5]),
+        targetValue: n,
+        targetHundreds: Math.floor(n / 100),
+        targetTens: Math.floor(n / 10) % 10,
+        targetOnes: n % 10,
+        explain: n + " = " + Math.floor(n / 10) + " 个十和 " + (n % 10) + " 个一",
+      };
+    }
+    const useTab = tab || pick(["ruler", "angle", "view", "clock"]);
+    if (useTab === "ruler") {
+      const len = rnd(3, 10);
+      const start = pick([0, 0, 0, 1, 2]);
+      return {
+        kind: "measure",
+        tab: "ruler",
+        prompt: start === 0
+          ? "请用尺子量一量这支彩笔，它长多少厘米？把测量结果调到正确的刻度。"
+          : "彩笔不是从 0 开始摆的，请算出它的长度，并把结果调到正确的厘米数。",
+        startAt: start,
+        length: len,
+        targetValue: len,
+        explain: (start === 0 ? "从 0 量到 " + len : (start + len) + " − " + start + " = " + len) + " 厘米",
+      };
+    }
+    if (useTab === "angle") {
+      const deg = pick([35, 45, 60, 90, 90, 120, 135, 150]);
+      return {
+        kind: "measure",
+        tab: "angle",
+        prompt: "用三角板的直角比一比，再选出这个角的名字。",
+        deg: deg,
+        targetName: angleName(deg),
+        explain: "这个角是" + angleName(deg) + "。",
+      };
+    }
+    if (useTab === "view") {
+      const key = pick(SHAPE_KEYS);
+      const which = pick(["front", "side", "top"]);
+      const label = { front: "正面", side: "侧面", top: "上面" }[which];
+      return {
+        kind: "measure",
+        tab: "view",
+        prompt: "先点按切换到「" + label + "」，看一看积木，再选出正确的样子。",
+        shapeKey: key,
+        targetView: which,
+        targetSil: silKey(viewsOf(key)[which]),
+        explain: "从" + label + "看到的就是这张图。",
+      };
+    }
+    const h = rnd(1, 12);
+    const m = pick([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]);
+    return {
+      kind: "measure",
+      tab: "clock",
+      prompt: "请把时钟拨到 " + fmtTime(h, m) + "。可以按按钮 5 分 5 分地拨。",
+      targetHour: h,
+      targetMinute: m,
+      explain: "短针靠近 " + h + "，长针指向 " + (m / 5 === 0 ? 12 : m / 5) + "。",
+    };
+  }
+
+  function checkPractice(task, toolState) {
+    if (!task || !toolState) return false;
+    if (task.kind === "sticks") {
+      return toolState.bundles === task.targetBundles && toolState.singles === task.targetSingles;
+    }
+    if (task.kind === "blocks") {
+      return toolState.rows === task.targetRows && toolState.cols === task.targetCols;
+    }
+    if (task.kind === "counter") {
+      return toolState.hundreds === task.targetHundreds && toolState.tens === task.targetTens && toolState.ones === task.targetOnes;
+    }
+    if (task.kind === "measure") {
+      if (task.tab === "ruler") return Number(toolState.measureValue) === Number(task.targetValue);
+      if (task.tab === "angle") return norm(toolState.angleName) === norm(task.targetName);
+      if (task.tab === "view") return toolState.viewName === task.targetView && norm(toolState.silKey) === norm(task.targetSil);
+      if (task.tab === "clock") return Number(toolState.hour) === Number(task.targetHour) && Number(toolState.minute) === Number(task.targetMinute);
+    }
+    return false;
+  }
+
+  /* ---------- 进度状态机 ---------- */
+  function emptyLessonProgress() {
+    return {
+      unlocked: false,
+      completed: false,
+      stars: 0,
+      bestStars: 0,
+      medal: false,
+      practiceLock: false,
+      practiceWorkshop: null,
+      practiceTab: null,
+      practiceConcept: "",
+      practiceDone: 0,
+      practiceGoal: PRACTICE_GOAL,
+      quiz: null,
+    };
+  }
+
+  function createInitialProgress() {
+    const lessons = {};
+    for (let i = 1; i <= 10; i++) {
+      lessons[i] = emptyLessonProgress();
+    }
+    lessons[1].unlocked = true;
+    return { version: 1, muted: false, lessons: lessons, totalStars: 0 };
+  }
+
+  function totalStars(progress) {
+    let s = 0;
+    for (let i = 1; i <= 10; i++) s += progress.lessons[i].bestStars || 0;
+    return s;
+  }
+
+  function medalCount(progress) {
+    let s = 0;
+    for (let i = 1; i <= 10; i++) if (progress.lessons[i].medal) s++;
+    return s;
+  }
+
+  function startQuiz(progress, lessonId) {
+    const L = progress.lessons[lessonId];
+    if (!L || !L.unlocked) return { ok: false, reason: "locked-prev" };
+    if (L.practiceLock) return { ok: false, reason: "practice-lock", workshop: L.practiceWorkshop, tab: L.practiceTab };
+    const questions = generateLessonQuestions(lessonId, 5);
+    L.quiz = {
+      questions: questions,
+      index: 0,
+      mistakes: 0,
+      correct: 0,
+    };
+    return { ok: true, quiz: L.quiz };
+  }
+
+  function resumeOrBlock(progress, lessonId) {
+    const L = progress.lessons[lessonId];
+    if (!L || !L.unlocked) return { ok: false, reason: "locked-prev" };
+    if (L.practiceLock) return { ok: false, reason: "practice-lock", workshop: L.practiceWorkshop, tab: L.practiceTab, practiceDone: L.practiceDone, practiceGoal: L.practiceGoal };
+    if (L.quiz && L.quiz.questions && L.quiz.index < L.quiz.questions.length) {
+      return { ok: true, quiz: L.quiz, resumed: true };
+    }
+    return startQuiz(progress, lessonId);
+  }
+
+  function currentQuestion(progress, lessonId) {
+    const qz = progress.lessons[lessonId] && progress.lessons[lessonId].quiz;
+    if (!qz) return null;
+    return qz.questions[qz.index] || null;
+  }
+
+  function applyCorrect(progress, lessonId) {
+    const L = progress.lessons[lessonId];
+    if (!L || !L.quiz) return { type: "none" };
+    L.quiz.correct += 1;
+    L.quiz.index += 1;
+    if (L.quiz.index >= L.quiz.questions.length) {
+      return completeLesson(progress, lessonId);
+    }
+    return { type: "next", index: L.quiz.index, total: L.quiz.questions.length };
+  }
+
+  function starsFromMistakes(mistakes) {
+    if (mistakes <= 0) return 3;
+    if (mistakes === 1) return 2;
+    return 1;
+  }
+
+  function completeLesson(progress, lessonId) {
+    const L = progress.lessons[lessonId];
+    const stars = starsFromMistakes(L.quiz ? L.quiz.mistakes : 0);
+    L.completed = true;
+    L.stars = stars;
+    if (stars > (L.bestStars || 0)) L.bestStars = stars;
+    if (L.bestStars >= 3) L.medal = true;
+    L.practiceLock = false;
+    L.quiz = null;
+    if (lessonId < 10) progress.lessons[lessonId + 1].unlocked = true;
+    progress.totalStars = totalStars(progress);
+    return { type: "complete", stars: stars, bestStars: L.bestStars, medal: L.medal, unlockedNext: lessonId < 10 ? lessonId + 1 : null };
+  }
+
+  function applyFailOrConfused(progress, lessonId, reason) {
+    const L = progress.lessons[lessonId];
+    if (!L || !L.quiz) return { type: "none" };
+    const q = L.quiz.questions[L.quiz.index];
+    L.quiz.mistakes += 1;
+    L.practiceLock = true;
+    L.practiceWorkshop = q.practiceKind;
+    L.practiceTab = q.practiceTab || (LESSONS[lessonId - 1].measureTab || null);
+    L.practiceConcept = q.concept || "";
+    L.practiceDone = 0;
+    L.practiceGoal = PRACTICE_GOAL;
+    const workshopName = WORKSHOPS[L.practiceWorkshop] ? WORKSHOPS[L.practiceWorkshop].name : "教具工坊";
+    return {
+      type: "lock",
+      reason: reason || "wrong",
+      workshop: L.practiceWorkshop,
+      tab: L.practiceTab,
+      workshopName: workshopName,
+      encourage: pick(ENCOURAGE),
+      message: "先去【" + workshopName + "】亲手摆一摆，练会 " + PRACTICE_GOAL + " 题就能解锁回来闯关啦！",
+      practiceDone: 0,
+      practiceGoal: PRACTICE_GOAL,
+    };
+  }
+
+  function applyPracticeSuccess(progress, lessonId) {
+    const L = progress.lessons[lessonId];
+    if (!L || !L.practiceLock) return { type: "free-success" };
+    L.practiceDone = (L.practiceDone || 0) + 1;
+    if (L.practiceDone >= L.practiceGoal) {
+      L.practiceLock = false;
+      L.practiceDone = L.practiceGoal;
+      if (L.quiz && L.quiz.questions && L.quiz.index < L.quiz.questions.length) {
+        const old = L.quiz.questions[L.quiz.index];
+        const fresh = GENERATORS[lessonId]();
+        fresh.lessonId = lessonId;
+        fresh.id = "L" + lessonId + "R" + Math.random().toString(36).slice(2, 7);
+        if (validateQuestion(fresh, lessonId).length === 0) {
+          L.quiz.questions[L.quiz.index] = fresh;
+        } else {
+          L.quiz.questions[L.quiz.index] = old;
+        }
+      }
+      return {
+        type: "unlocked",
+        badge: true,
+        lessonId: lessonId,
+        message: "解锁徽章到手啦！可以回到第 " + lessonId + " 课继续闯关了！",
+      };
+    }
+    return {
+      type: "practice-progress",
+      practiceDone: L.practiceDone,
+      practiceGoal: L.practiceGoal,
+      remain: L.practiceGoal - L.practiceDone,
+    };
+  }
+
+  function canEnterQuiz(progress, lessonId) {
+    const L = progress.lessons[lessonId];
+    if (!L) return { ok: false, reason: "missing" };
+    if (!L.unlocked) return { ok: false, reason: "locked-prev" };
+    if (L.practiceLock) return { ok: false, reason: "practice-lock", workshop: L.practiceWorkshop, tab: L.practiceTab };
+    return { ok: true };
+  }
+
+  function workshopForLesson(lessonId, question) {
+    if (question && question.practiceKind) return question.practiceKind;
+    const L = LESSONS[lessonId - 1];
+    return L.workshop === "mixed" ? "measure" : L.workshop;
+  }
+
+  return {
+    STORAGE_KEY: STORAGE_KEY,
+    PRACTICE_GOAL: PRACTICE_GOAL,
+    WORKSHOPS: WORKSHOPS,
+    LESSONS: LESSONS,
+    ENCOURAGE: ENCOURAGE,
+    PRAISE: PRAISE,
+    SHAPES: SHAPES,
+    SHAPE_KEYS: SHAPE_KEYS,
+    rnd: rnd,
+    pick: pick,
+    shuffle: shuffle,
+    ones: ones,
+    tens: tens,
+    clamp: clamp,
+    norm: norm,
+    isCorrect: isCorrect,
+    uniqueOpts: uniqueOpts,
+    angleName: angleName,
+    fmtTime: fmtTime,
+    addMinutes: addMinutes,
+    silhouette: silhouette,
+    silKey: silKey,
+    viewsOf: viewsOf,
+    validateQuestion: validateQuestion,
+    generateLessonQuestions: generateLessonQuestions,
+    genPractice: genPractice,
+    checkPractice: checkPractice,
+    createInitialProgress: createInitialProgress,
+    emptyLessonProgress: emptyLessonProgress,
+    totalStars: totalStars,
+    medalCount: medalCount,
+    startQuiz: startQuiz,
+    resumeOrBlock: resumeOrBlock,
+    currentQuestion: currentQuestion,
+    applyCorrect: applyCorrect,
+    applyFailOrConfused: applyFailOrConfused,
+    applyPracticeSuccess: applyPracticeSuccess,
+    completeLesson: completeLesson,
+    starsFromMistakes: starsFromMistakes,
+    canEnterQuiz: canEnterQuiz,
+    workshopForLesson: workshopForLesson,
+    GENERATORS: GENERATORS,
+  };
+});
+
+  </script>
+  <script>
+/* 二年级数学闯关大冒险 — 界面与互动教具 */
+(function () {
+  "use strict";
+  const C = window.MathG2Core;
+  if (!C) throw new Error("MathG2Core missing");
+
+  const $ = function (sel, root) { return (root || document).querySelector(sel); };
+  const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  function el(html) {
+    const d = document.createElement("div");
+    d.innerHTML = String(html).trim();
+    return d.firstChild;
+  }
+  function clear(node) { while (node && node.firstChild) node.removeChild(node.firstChild); }
+  function show(id) {
+    $$(".screen").forEach(function (s) { s.classList.add("hidden"); });
+    const n = $(id);
+    if (n) n.classList.remove("hidden");
+    state.screen = id;
+  }
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  const state = {
+    progress: null,
+    screen: "#sc-home",
+    lessonId: 1,
+    awaiting: false,
+    inputValue: "",
+    workshop: "sticks",
+    workshopMode: "free", // free | practice
+    practiceTask: null,
+    practiceLessonId: null,
+    tool: {},
+    toolStart: null,
+    measureTab: "ruler",
+    usedTool: false,
+  };
+
+  /* ---------- 存储 ---------- */
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(C.STORAGE_KEY);
+      if (!raw) return C.createInitialProgress();
+      const p = JSON.parse(raw);
+      const base = C.createInitialProgress();
+      if (typeof p.muted === "boolean") base.muted = p.muted;
+      for (let i = 1; i <= 10; i++) {
+        if (p.lessons && p.lessons[i]) {
+          const L = Object.assign(C.emptyLessonProgress(), p.lessons[i]);
+          if (i === 1) L.unlocked = true;
+          base.lessons[i] = L;
+        }
+      }
+      if (base.lessons[1].completed) base.lessons[2].unlocked = true;
+      for (let i = 2; i < 10; i++) {
+        if (base.lessons[i].completed) base.lessons[i + 1].unlocked = true;
+      }
+      base.totalStars = C.totalStars(base);
+      return base;
+    } catch (e) {
+      return C.createInitialProgress();
+    }
+  }
+  function save() {
+    try {
+      state.progress.totalStars = C.totalStars(state.progress);
+      localStorage.setItem(C.STORAGE_KEY, JSON.stringify(state.progress));
+    } catch (e) {}
+    syncMuteBtn();
+  }
+
+  /* ---------- 音效 ---------- */
+  let audioCtx = null;
+  function ctx() {
+    if (state.progress && state.progress.muted) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function tone(freq, dur, typ, vol, delay) {
+    const c = ctx();
+    if (!c) return;
+    const t0 = c.currentTime + (delay || 0);
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = typ || "sine";
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function soundClick() { tone(520, 0.06, "triangle", 0.05); }
+  function soundCorrect() { tone(523, 0.12, "sine", 0.09, 0); tone(659, 0.12, "sine", 0.09, 0.1); tone(784, 0.2, "sine", 0.1, 0.2); }
+  function soundWrong() { tone(300, 0.18, "sine", 0.05); tone(240, 0.22, "sine", 0.04, 0.1); }
+  function soundStar() { tone(784, 0.1, "sine", 0.08); tone(988, 0.12, "sine", 0.08, 0.1); tone(1174, 0.22, "sine", 0.09, 0.2); }
+  function soundUnlock() { tone(392, 0.1, "triangle", 0.07); tone(523, 0.12, "triangle", 0.07, 0.1); tone(659, 0.12, "triangle", 0.08, 0.2); tone(784, 0.28, "triangle", 0.09, 0.32); }
+  function soundPop() { tone(640, 0.05, "square", 0.03); }
+
+  function syncMuteBtn() {
+    const b = $("#btn-mute");
+    if (!b || !state.progress) return;
+    b.textContent = state.progress.muted ? "🔇" : "🔊";
+    b.setAttribute("aria-label", state.progress.muted ? "打开声音" : "静音");
+  }
+
+  /* ---------- 弹窗 / 轻提示 ---------- */
+  function hideModal() { $("#modal").classList.add("hidden"); $("#modal").innerHTML = ""; }
+  function openModal(html) {
+    const m = $("#modal");
+    m.innerHTML = '<div class="modal-card">' + html + "</div>";
+    m.classList.remove("hidden");
+  }
+  let toastTimer = null;
+  function toast(msg, good) {
+    const old = $("#toast");
+    if (old) old.remove();
+    const t = document.createElement("div");
+    t.id = "toast";
+    t.className = "toast" + (good ? " good" : "");
+    t.textContent = msg;
+    document.body.appendChild(t);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.remove(); }, 2200);
+  }
+
+  /* ---------- 视觉 ---------- */
+  const CM = 28;
+
+  function renderRuler(v) {
+    const max = Math.max(12, (v.endAt || v.length || 10) + 1);
+    const w = max * CM + 20;
+    let ticks = "";
+    for (let i = 0; i <= max; i++) {
+      const x = 10 + i * CM;
+      const h = i % 5 === 0 ? 28 : 16;
+      ticks += '<div class="tick" style="left:' + x + "px;height:" + h + 'px"></div>';
+      if (i % 1 === 0) ticks += '<div class="tick-lab" style="left:' + x + 'px">' + i + "</div>";
+    }
+    const left = 10 + (v.startAt || 0) * CM;
+    const width = (v.length || (v.endAt - v.startAt)) * CM;
+    return '<div class="ruler-wrap"><div class="ruler" style="width:' + w + 'px">' +
+      ticks +
+      '<div class="measure-obj pencil" style="left:' + left + "px;width:" + width + 'px"></div>' +
+      '<div class="pointer" style="left:' + (left + width) + 'px"></div>' +
+      "</div><div class='tiny'>单位：厘米</div></div>";
+  }
+
+  function angleSVG(deg, w, h) {
+    w = w || 200; h = h || 150;
+    const cx = 70, cy = h - 30;
+    const r = 90;
+    const rad = deg * Math.PI / 180;
+    const x2 = cx + r, y2 = cy;
+    const x3 = cx + Math.cos(rad) * r, y3 = cy - Math.sin(rad) * r;
+    const arcR = 28;
+    const ax = cx + arcR, ay = cy;
+    const bx = cx + Math.cos(rad) * arcR, by = cy - Math.sin(rad) * arcR;
+    const large = deg > 180 ? 1 : 0;
+    let mark = "";
+    if (deg === 90) {
+      mark = '<path d="M ' + (cx + 14) + " " + cy + " L " + (cx + 14) + " " + (cy - 14) + " L " + cx + " " + (cy - 14) + '" fill="none" stroke="#5a3320" stroke-width="2"/>';
+    }
+    return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '">' +
+      '<line x1="' + (cx - 20) + '" y1="' + cy + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#5a3320" stroke-width="5" stroke-linecap="round"/>' +
+      '<line x1="' + cx + '" y1="' + cy + '" x2="' + x3 + '" y2="' + y3 + '" stroke="#5a3320" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M ' + ax + " " + ay + " A " + arcR + " " + arcR + " 0 " + large + " 0 " + bx + " " + by + '" fill="none" stroke="#ff6b4a" stroke-width="3"/>' +
+      mark +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="#ff6b4a"/>' +
+      "</svg>";
+  }
+
+  function clockSVG(hour, minute, id) {
+    const r = 110, cx = 120, cy = 120;
+    let ticks = "";
+    for (let i = 0; i < 60; i++) {
+      const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
+      const inner = i % 5 === 0 ? 92 : 100;
+      const x1 = cx + Math.cos(a) * inner, y1 = cy + Math.sin(a) * inner;
+      const x2 = cx + Math.cos(a) * 106, y2 = cy + Math.sin(a) * 106;
+      ticks += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#5a3320" stroke-width="' + (i % 5 === 0 ? 3 : 1) + '"/>';
+    }
+    let nums = "";
+    for (let n = 1; n <= 12; n++) {
+      const a = (n / 12) * Math.PI * 2 - Math.PI / 2;
+      const x = cx + Math.cos(a) * 74, y = cy + Math.sin(a) * 74 + 6;
+      nums += '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="18" font-weight="800" fill="#5a3320">' + n + "</text>";
+    }
+    const ma = (minute / 60) * Math.PI * 2 - Math.PI / 2;
+    const ha = ((hour % 12) / 12) * Math.PI * 2 + (minute / 60) * (Math.PI / 6) - Math.PI / 2;
+    const mx = cx + Math.cos(ma) * 80, my = cy + Math.sin(ma) * 80;
+    const hx = cx + Math.cos(ha) * 50, hy = cy + Math.sin(ha) * 50;
+    return '<svg class="clock-svg" id="' + (id || "") + '" viewBox="0 0 240 240">' +
+      '<circle cx="120" cy="120" r="114" fill="#fff" stroke="#e2c05a" stroke-width="8"/>' +
+      '<circle cx="120" cy="120" r="108" fill="none" stroke="#ffe9a8" stroke-width="6"/>' +
+      ticks + nums +
+      '<line x1="120" y1="120" x2="' + hx + '" y2="' + hy + '" stroke="#5a3320" stroke-width="8" stroke-linecap="round"/>' +
+      '<line x1="120" y1="120" x2="' + mx + '" y2="' + my + '" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/>' +
+      '<circle cx="120" cy="120" r="7" fill="#ff6b4a"/>' +
+      "</svg>";
+  }
+
+  function renderSticksValue(n, pop) {
+    const b = Math.floor(n / 10), s = n % 10;
+    return renderSticksParts(b, s, pop);
+  }
+  function renderSticksParts(b, s, pop) {
+    let html = '<div class="sticks-board">';
+    for (let i = 0; i < b; i++) html += '<div class="bundle' + (pop ? " pop" : "") + '"></div>';
+    for (let i = 0; i < s; i++) html += '<div class="stick' + (pop ? " pop" : "") + '"></div>';
+    if (b === 0 && s === 0) html += '<div class="tiny">还没有小棒，点按钮来摆吧</div>';
+    html += "</div>";
+    return html;
+  }
+
+  function renderCounterVis(v) {
+    return '<div class="abacus">' +
+      rodHTML("百位", "hundreds", v.hundreds || 0, true) +
+      rodHTML("十位", "tens", v.tens || 0, true) +
+      rodHTML("个位", "ones", v.ones || 0, true) +
+      "</div>";
+  }
+  function rodHTML(title, cls, count, readonly) {
+    let beads = "";
+    const show = Math.min(count, 10);
+    for (let i = 0; i < show; i++) beads += '<div class="bead ' + cls + '"></div>';
+    return '<div class="rod-col"><div class="rod-title">' + title + "</div>" +
+      '<div class="rod" data-rod="' + cls + '" data-ro="' + (readonly ? "1" : "0") + '">' + beads + "</div>" +
+      (readonly ? "" : '<div class="tool-controls" style="margin-top:8px"><button type="button" class="btn icon-btn btn-mint rod-plus" data-rod="' + cls + '">＋</button><button type="button" class="btn icon-btn btn-ghost rod-minus" data-rod="' + cls + '">－</button></div>') +
+      "</div>";
+  }
+
+  function arrayHTML(rows, cols) {
+    const colors = ["#6ec3ff", "#7ed39a", "#ffb347", "#c9a7ff", "#ff9ec4", "#ffd166", "#8ecae6", "#f6a6ff"];
+    let cells = "";
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        cells += '<div class="cell" style="background:' + colors[r % colors.length] + '"></div>';
+      }
+    }
+    const size = 28;
+    return '<div class="array-grid" style="grid-template-columns:repeat(' + cols + "," + size + 'px)">' + cells + "</div>";
+  }
+
+  function isoSVG(shapeKey) {
+    const shape = C.SHAPES[shapeKey];
+    if (!shape) return "";
+    const blocks = shape.blocks.slice().sort(function (a, b) {
+      return (a[0] + a[2] + a[1] * 0.01) - (b[0] + b[2] + b[1] * 0.01);
+    });
+    const s = 26;
+    function pt(x, y, z) {
+      return { x: 120 + (x - z) * s * 0.9, y: 150 + (x + z) * s * 0.52 - y * s };
+    }
+    function face(pts, fill) {
+      return '<polygon points="' + pts.map(function (p) { return p.x + "," + p.y; }).join(" ") + '" fill="' + fill + '" stroke="#4a3a2a" stroke-width="1"/>';
+    }
+    let out = "";
+    const tops = ["#8ed4ff", "#9ae08b", "#ffd27a", "#d2b4ff", "#ffb3d0"];
+    blocks.forEach(function (b, i) {
+      const x = b[0], y = b[1], z = b[2];
+      const a = pt(x, y, z), b1 = pt(x + 1, y, z), c1 = pt(x + 1, y, z + 1), d = pt(x, y, z + 1);
+      const a2 = pt(x, y + 1, z), b2 = pt(x + 1, y + 1, z), c2 = pt(x + 1, y + 1, z + 1), d2 = pt(x, y + 1, z + 1);
+      out += face([a2, b2, c2, d2], tops[i % tops.length]);
+      out += face([b2, b1, c1, c2], "#5aa7d4");
+      out += face([d2, c2, c1, d], "#3d7eaa");
+    });
+    return '<div style="text-align:center"><svg width="240" height="200" viewBox="0 0 240 200">' + out + "</svg>" +
+      '<div class="tiny">' + escapeHtml(shape.name) + "（共 " + shape.blocks.length + " 块）</div></div>";
+  }
+
+  function silHTML(sil, cell) {
+    cell = cell || 22;
+    const h = sil.h, w = sil.w;
+    let cells = "";
+    for (let y = h - 1; y >= 0; y--) {
+      for (let x = 0; x < w; x++) {
+        const on = !!sil.cells[x + "," + y];
+        cells += '<div class="sil-cell' + (on ? " on" : "") + '"></div>';
+      }
+    }
+    return '<div class="sil-grid" style="grid-template-columns:repeat(' + w + "," + cell + 'px)">' + cells + "</div>";
+  }
+  function silFromKey(key) {
+    const parts = String(key).split(":");
+    const wh = (parts[0] || "1x1").split("x");
+    const w = parseInt(wh[0], 10) || 1, h = parseInt(wh[1], 10) || 1;
+    const cells = {};
+    (parts[1] || "").split(";").forEach(function (p) {
+      if (p) cells[p] = true;
+    });
+    return { cells: cells, w: w, h: h };
+  }
+
+  function shapeAnglesSVG(shape, right) {
+    if (shape === "rect") {
+      return '<svg width="220" height="130" viewBox="0 0 220 130"><rect x="30" y="30" width="160" height="80" fill="#cfe9ff" stroke="#5a3320" stroke-width="4"/>' +
+        '<rect x="30" y="94" width="14" height="14" fill="none" stroke="#ff6b4a" stroke-width="2"/>' +
+        '<rect x="176" y="94" width="14" height="14" fill="none" stroke="#ff6b4a" stroke-width="2"/>' +
+        '<rect x="30" y="30" width="14" height="14" fill="none" stroke="#ff6b4a" stroke-width="2"/>' +
+        '<rect x="176" y="30" width="14" height="14" fill="none" stroke="#ff6b4a" stroke-width="2"/></svg>';
+    }
+    if (shape === "square") {
+      return '<svg width="180" height="160" viewBox="0 0 180 160"><rect x="40" y="30" width="100" height="100" fill="#d8ffe6" stroke="#5a3320" stroke-width="4"/>' +
+        '<rect x="40" y="116" width="14" height="14" fill="none" stroke="#ff6b4a" stroke-width="2"/>' +
+        '<rect x="126" y="116" width="14" height="14" fill="none" stroke="#ff6b4a" stroke-width="2"/>' +
+        '<rect x="40" y="30" width="14" height="14" fill="none" stroke="#ff6b4a" stroke-width="2"/>' +
+        '<rect x="126" y="30" width="14" height="14" fill="none" stroke="#ff6b4a" stroke-width="2"/></svg>';
+    }
+    if (shape === "triangle") {
+      if (right === 1) {
+        return '<svg width="200" height="150" viewBox="0 0 200 150"><polygon points="30,130 170,130 30,30" fill="#ffe9a8" stroke="#5a3320" stroke-width="4"/>' +
+          '<rect x="30" y="116" width="14" height="14" fill="none" stroke="#ff6b4a" stroke-width="2"/></svg>';
+      }
+      return '<svg width="200" height="150" viewBox="0 0 200 150"><polygon points="100,25 30,130 170,130" fill="#ffd6ea" stroke="#5a3320" stroke-width="4"/></svg>';
+    }
+    return '<svg width="220" height="150" viewBox="0 0 220 150"><polygon points="30,40 150,40 190,120 40,130" fill="#e4d4ff" stroke="#5a3320" stroke-width="4"/>' +
+      (right ? '<rect x="30" y="40" width="14" height="14" fill="none" stroke="#ff6b4a" stroke-width="2"/>' : "") + "</svg>";
+  }
+
+  function symmetryHTML(left, right, title) {
+    function grid(bits, hi) {
+      let s = '<div class="sil-grid" style="grid-template-columns:repeat(2,26px);' + (hi ? "border-color:#6fd39a" : "") + '">';
+      for (let i = 0; i < 4; i++) s += '<div class="sil-cell' + (bits[i] ? " on" : "") + '"></div>';
+      return s + "</div>";
+    }
+    return '<div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">' +
+      '<div style="text-align:center"><div class="tiny">左边</div>' + grid(left, false) + "</div>" +
+      '<div style="font-size:28px;font-weight:800">|</div>' +
+      '<div style="text-align:center"><div class="tiny">' + (title || "右边") + "</div>" + grid(right, true) + "</div></div>";
+  }
+
+  function renderVisual(v) {
+    if (!v) return "";
+    if (v.type === "ruler") return renderRuler(v);
+    if (v.type === "angle") return '<div class="angle-box">' + angleSVG(v.deg) + "</div>";
+    if (v.type === "clock") return '<div class="clock-wrap">' + clockSVG(v.hour, v.minute) + "</div>";
+    if (v.type === "sticks") return renderSticksValue(v.value);
+    if (v.type === "sticks-add") {
+      return '<div><div class="tiny">第一堆</div>' + renderSticksValue(v.a) +
+        '<div class="tiny">第二堆</div>' + renderSticksValue(v.b) + "</div>";
+    }
+    if (v.type === "sticks-sub") {
+      return '<div><div class="tiny">原来有</div>' + renderSticksValue(v.a) +
+        '<div class="eq-live">要拿走 ' + v.b + " 根</div></div>";
+    }
+    if (v.type === "counter") return renderCounterVis(v);
+    if (v.type === "array") return '<div style="text-align:center">' + arrayHTML(v.rows, v.cols) + "</div>";
+    if (v.type === "eq") return '<div class="eq-live">' + escapeHtml(v.text) + "</div>";
+    if (v.type === "views") {
+      return isoSVG(v.shape) + (v.highlight ? '<div class="tiny">想一想：从' + ({ front: "正面", side: "侧面", top: "上面" }[v.highlight] || "") + "看是什么样？</div>" : "");
+    }
+    if (v.type === "angle-pick") {
+      return '<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">' +
+        (v.figures || []).map(function (f) {
+          return '<div style="text-align:center"><div class="tiny">' + f.name + "</div>" + angleSVG(f.deg, 140, 120) + "</div>";
+        }).join("") + "</div>";
+    }
+    if (v.type === "shape-angles") {
+      return '<div style="text-align:center">' + shapeAnglesSVG(v.shape, v.right) + "</div>";
+    }
+    if (v.type === "compose-tri") {
+      return '<div style="text-align:center"><svg width="220" height="110" viewBox="0 0 220 110">' +
+        '<polygon points="20,90 90,90 20,20" fill="#ffe9a8" stroke="#5a3320" stroke-width="3"/>' +
+        '<polygon points="200,90 130,90 200,20" fill="#cfe9ff" stroke="#5a3320" stroke-width="3"/>' +
+        "</svg><div class='tiny'>两块一样的直角三角形</div></div>";
+    }
+    if (v.type === "symmetry") {
+      if (v.figures) {
+        return '<div style="text-align:center"><div class="tiny">左边已经涂好</div>' +
+          symmetryHTML(v.left, [0, 0, 0, 0], "？") +
+          '<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px">' +
+          v.figures.map(function (f) {
+            return '<div>' + symmetryHTML(v.left, f.right, f.name) + "</div>";
+          }).join("") + "</div></div>";
+      }
+      return symmetryHTML(v.left, v.right, "右边");
+    }
+    return "";
+  }
+
+  function optionContent(q, opt) {
+    if (q.visual && q.visual.type === "views") {
+      return '<div class="choice-visual">' + silHTML(silFromKey(opt)) + "</div>";
+    }
+    return escapeHtml(opt);
+  }
+
+  /* ---------- 页眉按钮 ---------- */
+  function backBtn(action, label) {
+    return '<button type="button" class="btn btn-ghost icon-btn" data-act="' + action + '" aria-label="' + (label || "返回") + '">←</button>';
+  }
+
+  /* ---------- 首页 / 地图 / 成就 ---------- */
+  function mascotSVG() {
+    return '<svg viewBox="0 0 200 200" aria-hidden="true">' +
+      '<ellipse cx="100" cy="168" rx="48" ry="10" fill="#e8c48a" opacity="0.5"/>' +
+      '<circle cx="100" cy="108" r="62" fill="#ffe36a" stroke="#e0b83a" stroke-width="4"/>' +
+      '<circle cx="78" cy="100" r="10" fill="#5a3320"/>' +
+      '<circle cx="122" cy="100" r="10" fill="#5a3320"/>' +
+      '<circle cx="81" cy="97" r="3" fill="#fff"/>' +
+      '<circle cx="125" cy="97" r="3" fill="#fff"/>' +
+      '<circle cx="72" cy="116" r="8" fill="#ff9aa0" opacity="0.8"/>' +
+      '<circle cx="128" cy="116" r="8" fill="#ff9aa0" opacity="0.8"/>' +
+      '<polygon points="100,112 88,128 112,128" fill="#ff9f3c" stroke="#e07a18" stroke-width="2"/>' +
+      '<path d="M86 138 Q100 152 114 138" fill="none" stroke="#5a3320" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="58" cy="46" r="16" fill="#ffd166" stroke="#e0b83a" stroke-width="3"/>' +
+      '<path d="M58 30 L62 42 L50 36 L66 36 L54 42 Z" fill="#ff6b4a"/>' +
+      '<rect x="70" y="34" width="60" height="22" rx="8" fill="#6ec3ff" stroke="#3ea3e8" stroke-width="3"/>' +
+      '<text x="100" y="51" text-anchor="middle" font-size="12" font-weight="800" fill="#143">豆豆</text>' +
+      "</svg>";
+  }
+
+  function renderHome() {
+    const p = state.progress;
+    const stars = C.totalStars(p);
+    const medals = C.medalCount(p);
+    const sc = $("#sc-home");
+    sc.innerHTML =
+      '<div class="home-deco">' +
+        '<div class="cloud" style="width:90px;height:30px;left:8%;top:18px;animation-delay:0s"></div>' +
+        '<div class="cloud" style="width:70px;height:24px;right:12%;top:40px;animation-delay:1.2s"></div>' +
+        '<div class="hill two"></div><div class="hill"></div>' +
+      "</div>" +
+      '<div class="home">' +
+        '<div class="title-wrap"><h1 class="game-title">二年级数学<br>闯关大冒险</h1>' +
+        '<p class="game-sub">和小伙伴豆豆一起，一课一课向前冲！</p></div>' +
+        '<div class="mascot">' + mascotSVG() + "</div>" +
+        '<div class="speech">你好呀，我是豆豆！搞不懂就去教具工坊亲手摆一摆～</div>' +
+        '<div class="home-actions">' +
+          '<button type="button" class="btn btn-coral btn-lg btn-wide" data-act="map">开始闯关</button>' +
+          '<button type="button" class="btn btn-sky btn-lg btn-wide" data-act="workshops">教具工坊</button>' +
+          '<button type="button" class="btn btn-lilac btn-lg btn-wide" data-act="achv">我的成就</button>' +
+        "</div>" +
+        '<div class="home-stats"><div class="stat-pill">⭐ ' + stars + ' 颗星星</div><div class="stat-pill">🏅 ' + medals + ' 枚金牌</div></div>' +
+      "</div>";
+  }
+
+  function starText(n) {
+    let s = "";
+    for (let i = 1; i <= 3; i++) s += i <= n ? "⭐" : "☆";
+    return s;
+  }
+
+  function renderMap() {
+    const p = state.progress;
+    const sc = $("#sc-map");
+    let nodes = "";
+    C.LESSONS.forEach(function (L) {
+      const st = p.lessons[L.id];
+      let cls = "lesson-node";
+      let extra = "";
+      if (!st.unlocked) { cls += " locked-prev"; extra = '<span class="badge-mini">先过上一课</span>'; }
+      else if (st.practiceLock) { cls += " practice-lock"; extra = '<span class="badge-mini">先去教具练习</span>'; }
+      else if (st.completed) { cls += " done"; extra = st.medal ? "🏅" : ""; }
+      nodes += '<button type="button" class="' + cls + '" data-act="lesson" data-id="' + L.id + '">' +
+        '<div class="node-emoji" style="background:' + L.color + '22">' + L.emoji + "</div>" +
+        '<div class="node-info"><div class="num">第 ' + L.id + " 课</div>" +
+        '<div class="name">' + L.title + "</div>" +
+        '<div class="sub">' + L.subtitle + "</div>" +
+        '<div class="stars-row">' + (st.completed ? starText(st.bestStars) : "还没闯关") + "</div></div>" + extra +
+        "</button>";
+    });
+    sc.innerHTML =
+      '<div class="map-head">' + backBtn("home") +
+        " <h2>闯关地图</h2>" +
+        '<div class="map-stats">⭐ ' + C.totalStars(p) + "　🏅 " + C.medalCount(p) + "</div>" +
+      "</div>" +
+      '<p class="tiny" style="margin-bottom:8px">一课一课往前走，通关就能点亮下一课。搞不懂先去教具练一练！</p>' +
+      '<div class="path">' + nodes + "</div>";
+  }
+
+  function renderAchv() {
+    const p = state.progress;
+    const sc = $("#sc-achv");
+    let list = "";
+    C.LESSONS.forEach(function (L) {
+      const st = p.lessons[L.id];
+      list += '<div class="achv-item"><div style="font-size:28px">' + L.emoji + "</div>" +
+        '<div style="flex:1"><b>第' + L.id + "课 " + L.title + "</b><div class='tiny'>" +
+        (st.completed ? starText(st.bestStars) + (st.medal ? " 金牌" : "") : (st.unlocked ? "等待闯关" : "尚未解锁")) +
+        "</div></div></div>";
+    });
+    sc.innerHTML = '<div class="topbar">' + backBtn("home") + "<h2>我的成就</h2></div>" +
+      '<div class="card" style="text-align:center;margin-bottom:12px;max-width:560px;margin-left:auto;margin-right:auto">' +
+      "<div class='eq-live'>⭐ " + C.totalStars(p) + " / 30　　🏅 " + C.medalCount(p) + " / 10</div>" +
+      "<div class='tiny'>每课最多 3 颗星，一颗都不错就能得到金牌勋章！</div></div>" +
+      '<div class="achv-list">' + list + "</div>" +
+      '<div style="text-align:center;margin:22px 0"><button type="button" class="btn btn-ghost" data-act="reset">重新开始冒险</button></div>';
+  }
+
+  function renderWorkshopsHub() {
+    const sc = $("#sc-workshops");
+    let cards = "";
+    Object.keys(C.WORKSHOPS).forEach(function (k) {
+      const w = C.WORKSHOPS[k];
+      cards += '<button type="button" class="btn btn-ghost ws-card" data-act="open-ws" data-ws="' + k + '">' +
+        '<div class="ws-emoji">' + w.emoji + "</div><div><b>" + w.name + "</b><div class='tiny'>" + w.desc + "</div></div></button>";
+    });
+    sc.innerHTML = '<div class="topbar">' + backBtn("home") + "<h2>教具工坊</h2></div>" +
+      '<p class="tiny">随时都可以来动手玩。闯关搞不懂的时候，也会请你到这里练会再出发。</p>' +
+      '<div class="workshop-grid">' + cards + "</div>";
+  }
+
+  /* ---------- 闯关 ---------- */
+  function enterLesson(id) {
+    const gate = C.canEnterQuiz(state.progress, id);
+    if (!gate.ok && gate.reason === "locked-prev") {
+      toast("先通过前面一课，才能打开这一课哦！");
+      return;
+    }
+    if (!gate.ok && gate.reason === "practice-lock") {
+      showPracticeLockModal(id, true);
+      return;
+    }
+    const r = C.resumeOrBlock(state.progress, id);
+    if (!r.ok && r.reason === "practice-lock") {
+      showPracticeLockModal(id, true);
+      return;
+    }
+    if (!r.ok) { toast("这一课还不能闯关"); return; }
+    state.lessonId = id;
+    state.awaiting = false;
+    state.inputValue = "";
+    save();
+    renderQuiz();
+    show("#sc-quiz");
+  }
+
+  function showPracticeLockModal(lessonId, fromMap) {
+    const L = state.progress.lessons[lessonId];
+    const name = (C.WORKSHOPS[L.practiceWorkshop] || {}).name || "教具工坊";
+    openModal(
+      "<h3>先去教具练练吧</h3>" +
+      "<p>" + C.pick(C.ENCOURAGE) + "<br>先去【" + escapeHtml(name) + "】亲手摆一摆，练会 2 题就能解锁回来闯关啦！现在已经练了 " +
+      (L.practiceDone || 0) + " / " + (L.practiceGoal || 2) + " 题。</p>" +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn btn-coral btn-lg" data-act="go-practice" data-id="' + lessonId + '">去【' + escapeHtml(name) + "】练习</button>" +
+        (fromMap ? '<button type="button" class="btn btn-ghost" data-act="close-modal">先回到地图</button>' : "") +
+      "</div>"
+    );
+  }
+
+  function renderQuiz() {
+    const id = state.lessonId;
+    const Lmeta = C.LESSONS[id - 1];
+    const quiz = state.progress.lessons[id].quiz;
+    const q = quiz.questions[quiz.index];
+    const sc = $("#sc-quiz");
+    let dots = "";
+    for (let i = 0; i < quiz.questions.length; i++) {
+      let cls = "dot";
+      if (i < quiz.index) cls += " on";
+      else if (i === quiz.index) cls += " on";
+      dots += '<div class="' + cls + '"></div>';
+    }
+    let answers = "";
+    if (q.kind === "choice") {
+      answers = '<div class="choices">' + q.options.map(function (opt, i) {
+        return '<button type="button" class="choice" data-act="answer" data-val="' + escapeHtml(opt) + '">' + optionContent(q, opt) + "</button>";
+      }).join("") + "</div>";
+    } else {
+      answers =
+        '<div class="answer-screen" id="ans-screen">' + (state.inputValue || "？") + (q.unit ? '<span style="font-size:20px">' + escapeHtml(q.unit) + "</span>" : "") + "</div>" +
+        '<div class="keypad">' +
+          [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) {
+            return '<button type="button" class="key" data-act="key" data-k="' + n + '">' + n + "</button>";
+          }).join("") +
+          '<button type="button" class="key key-del" data-act="key" data-k="del">清除</button>' +
+          '<button type="button" class="key" data-act="key" data-k="0">0</button>' +
+          '<button type="button" class="key key-ok" data-act="key" data-k="ok">确定</button>' +
+        "</div>";
+    }
+    sc.innerHTML =
+      '<div class="topbar">' + backBtn("quiz-back") +
+        "<h2>" + Lmeta.emoji + " 第" + id + "课 " + Lmeta.title + "</h2></div>" +
+      '<div class="quiz-progress">' + dots + "</div>" +
+      '<div class="tiny" style="text-align:center">第 ' + (quiz.index + 1) + " / " + quiz.questions.length + " 题</div>" +
+      '<div class="quiz-body">' +
+        "<div><div class='q-prompt'>" + escapeHtml(q.prompt) + "</div>" +
+        (q.visual ? '<div class="visual-box">' + renderVisual(q.visual) + "</div>" : "") +
+        (q.hint ? '<div class="hint-line">小提示：' + escapeHtml(q.hint) + "</div>" : "") +
+        "</div><div>" + answers +
+        '<div class="confused-wrap"><button type="button" class="btn btn-ghost" data-act="confused">我搞不懂，去教具练练</button></div>' +
+        "</div></div>";
+  }
+
+  function submitAnswer(val) {
+    if (state.awaiting) return;
+    const id = state.lessonId;
+    const q = C.currentQuestion(state.progress, id);
+    if (!q) return;
+    state.awaiting = true;
+    const good = C.isCorrect(val, q.answer);
+    if (q.kind === "choice") {
+      $$(".choice").forEach(function (b) {
+        if (C.isCorrect(b.getAttribute("data-val"), val)) b.classList.add(good ? "good" : "bad");
+        b.disabled = true;
+      });
+    }
+    if (good) {
+      soundCorrect();
+      toast(C.pick(C.PRAISE), true);
+      setTimeout(function () {
+        const r = C.applyCorrect(state.progress, id);
+        save();
+        state.awaiting = false;
+        state.inputValue = "";
+        if (r.type === "complete") showResult(r);
+        else { renderQuiz(); }
+      }, 700);
+    } else {
+      soundWrong();
+      onFailOrConfused("wrong");
+    }
+  }
+
+  function onFailOrConfused(reason) {
+    const id = state.lessonId;
+    const r = C.applyFailOrConfused(state.progress, id, reason);
+    save();
+    state.awaiting = false;
+    openModal(
+      "<div class='mascot' style='width:110px;height:110px;margin:0 auto'>" + mascotSVG() + "</div>" +
+      "<h3>先去教具练练吧</h3>" +
+      "<p>" + escapeHtml(r.encourage) + "<br>" + escapeHtml(r.message) + "</p>" +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn btn-coral btn-lg" data-act="go-practice" data-id="' + id + '">去【' + escapeHtml(r.workshopName) + "】练习</button>" +
+      "</div>"
+    );
+  }
+
+  function showResult(r) {
+    soundStar();
+    const sc = $("#sc-result");
+    const next = r.unlockedNext;
+    sc.innerHTML = '<div class="result">' +
+      "<div class='mascot' style='width:140px;height:140px'>" + mascotSVG() + "</div>" +
+      "<h2 style='font-size:32px'>第 " + state.lessonId + " 课过关啦！</h2>" +
+      '<div class="star-big">' + starText(r.stars) + "</div>" +
+      "<p class='tiny'>" + (r.stars === 3 ? "全对金牌！豆豆为你骄傲！" : r.stars === 2 ? "真厉害，再练练可以拿满星哦！" : "成功通关就很棒，下次还能拿更多星星！") + "</p>" +
+      (r.medal ? "<div style='font-size:40px'>🏅</div><div class='tiny'>金牌勋章已收入囊中</div>" : "") +
+      '<div style="display:flex;flex-direction:column;gap:10px;width:min(400px,100%);margin-top:10px">' +
+        (next ? '<button type="button" class="btn btn-coral btn-lg" data-act="lesson" data-id="' + next + '">去第 ' + next + " 课</button>" : '<div class="eq-live">你是二年级数学总冠军！</div>') +
+        '<button type="button" class="btn btn-mint btn-lg" data-act="map">回到地图</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="lesson" data-id="' + state.lessonId + '">再玩一次本课</button>' +
+      "</div></div>";
+    show("#sc-result");
+  }
+
+  /* ---------- 教具 ---------- */
+  function openWorkshop(kind, mode, lessonId) {
+    state.workshop = kind;
+    state.workshopMode = mode || "free";
+    state.practiceLessonId = lessonId || null;
+    state.usedTool = false;
+    if (mode === "practice") {
+      const L = state.progress.lessons[lessonId];
+      state.practiceTask = C.genPractice(L.practiceWorkshop, L.practiceTab, L.practiceConcept);
+      initToolFromTask(state.practiceTask);
+    } else {
+      state.practiceTask = null;
+      initFreeTool(kind);
+    }
+    renderWorkshop();
+    show("#sc-shop");
+  }
+
+  function initFreeTool(kind) {
+    if (kind === "sticks") state.tool = { bundles: 2, singles: 5 };
+    else if (kind === "blocks") state.tool = { rows: 3, cols: 4 };
+    else if (kind === "counter") state.tool = { hundreds: 0, tens: 2, ones: 4 };
+    else {
+      state.measureTab = "ruler";
+      state.tool = {
+        measureValue: 0, startAt: 0, length: 6,
+        deg: 60, angleName: "", usedSquare: false,
+        shapeKey: C.pick(C.SHAPE_KEYS), viewName: "front", silKey: "",
+        hour: 3, minute: 0,
+      };
+      syncViewSil();
+    }
+    state.toolStart = JSON.stringify(state.tool);
+  }
+
+  function initToolFromTask(task) {
+    if (task.kind === "sticks") {
+      state.tool = { bundles: task.startBundles || 0, singles: task.startSingles || 0 };
+    } else if (task.kind === "blocks") {
+      state.tool = { rows: 1, cols: 1 };
+    } else if (task.kind === "counter") {
+      const n = task.startValue || 0;
+      state.tool = { hundreds: Math.floor(n / 100), tens: Math.floor(n / 10) % 10, ones: n % 10 };
+    } else {
+      state.measureTab = task.tab;
+      state.tool = {
+        measureValue: 0,
+        startAt: task.startAt || 0,
+        length: task.length || 5,
+        deg: task.deg || 90,
+        angleName: "",
+        usedSquare: false,
+        shapeKey: task.shapeKey || C.pick(C.SHAPE_KEYS),
+        viewName: "front",
+        silKey: "",
+        hour: 12,
+        minute: 0,
+      };
+      syncViewSil();
+    }
+    state.usedTool = false;
+    state.toolStart = JSON.stringify(state.tool);
+  }
+
+  function syncViewSil() {
+    if (!state.tool.shapeKey) return;
+    const views = C.viewsOf(state.tool.shapeKey);
+    const v = views[state.tool.viewName] || views.front;
+    state.tool.currentSil = C.silKey(v);
+  }
+
+  function renderWorkshop() {
+    const sc = $("#sc-shop");
+    const mode = state.workshopMode;
+    const task = state.practiceTask;
+    const kind = mode === "practice" ? task.kind : state.workshop;
+    const w = C.WORKSHOPS[kind];
+    const L = mode === "practice" ? state.progress.lessons[state.practiceLessonId] : null;
+    let banner = "";
+    if (mode === "practice") {
+      banner = '<div class="shop-banner practice">解锁练习 ' + (L.practiceDone || 0) + " / " + (L.practiceGoal || 2) +
+        "　·　练会就能回到第 " + state.practiceLessonId + " 课闯关<br>" + escapeHtml(task.prompt) + "</div>";
+    } else {
+      banner = '<div class="shop-banner">自由练习：随便摆、随便玩。想出题就点「来一题挑战」。' + "</div>";
+    }
+    const backAct = mode === "practice" ? "practice-back" : "workshops";
+    sc.innerHTML = '<div class="topbar">' + backBtn(backAct) + "<h2>" + w.emoji + " " + w.name + "</h2></div>" +
+      banner + '<div class="tool-panel" id="tool-panel"></div>' +
+      '<div style="max-width:720px;margin:16px auto 24px;display:flex;flex-direction:column;gap:10px;align-items:center">' +
+        (mode === "practice"
+          ? '<button type="button" class="btn btn-coral btn-lg btn-wide" data-act="confirm-practice">我摆好了</button>'
+          : '<button type="button" class="btn btn-mint btn-wide" data-act="free-challenge">来一题挑战</button>') +
+      "</div>";
+    paintTool(kind);
+  }
+
+  function paintTool(kind) {
+    const box = $("#tool-panel");
+    if (!box) return;
+    if (kind === "sticks") paintSticks(box);
+    else if (kind === "blocks") paintBlocks(box);
+    else if (kind === "counter") paintCounter(box);
+    else paintMeasure(box);
+  }
+
+  function paintSticks(box) {
+    const t = state.tool;
+    const total = t.bundles * 10 + t.singles;
+    box.innerHTML = '<div class="card">' +
+      renderSticksParts(t.bundles, t.singles, false) +
+      '<div class="eq-live">' + t.bundles + " 捆 + " + t.singles + " 根 = " + total + "</div>" +
+      '<div class="tiny">1 捆 = 10 根。满 10 根就捆成一捆，不够减就拆开一捆。</div>' +
+      '<div class="tool-controls">' +
+        '<button type="button" class="btn btn-mint" data-act="stick-op" data-op="+1">＋1 根</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="stick-op" data-op="-1">－1 根</button>' +
+        '<button type="button" class="btn btn-sky" data-act="stick-op" data-op="+10">＋1 捆</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="stick-op" data-op="-10">－1 捆</button>' +
+      "</div>" +
+      '<div class="tool-controls">' +
+        '<button type="button" class="btn btn-coral" data-act="stick-op" data-op="bundle">把 10 根捆成 1 捆</button>' +
+        '<button type="button" class="btn btn-lilac" data-act="stick-op" data-op="unbundle">拆开 1 捆变 10 根</button>' +
+      "</div></div>";
+  }
+
+  function stickOp(op) {
+    const t = state.tool;
+    if (op === "+1") {
+      if (t.bundles * 10 + t.singles >= 99) { toast("已经快到 100 啦"); return; }
+      t.singles += 1;
+    } else if (op === "-1") {
+      if (t.singles > 0) t.singles -= 1;
+      else { toast("单根不够了，先拆开一捆吧"); return; }
+    } else if (op === "+10") {
+      if (t.bundles >= 9 && t.singles > 0) { toast("小棒太多啦"); return; }
+      t.bundles += 1;
+    } else if (op === "-10") {
+      if (t.bundles > 0) t.bundles -= 1;
+      else { toast("没有整捆可以拿走啦"); return; }
+    } else if (op === "bundle") {
+      if (t.singles >= 10) { t.singles -= 10; t.bundles += 1; toast("满十进一，捆好啦！", true); }
+      else { toast("还不满 10 根，再加点小棒吧"); return; }
+    } else if (op === "unbundle") {
+      if (t.bundles > 0) { t.bundles -= 1; t.singles += 10; toast("拆开一捆，变成 10 根！", true); }
+      else { toast("没有整捆可以拆啦"); return; }
+    }
+    state.usedTool = true;
+    soundPop();
+    paintSticks($("#tool-panel"));
+  }
+
+  function paintBlocks(box) {
+    const t = state.tool;
+    box.innerHTML = '<div class="card" style="text-align:center">' +
+      arrayHTML(t.rows, t.cols) +
+      '<div class="eq-live">' + t.rows + " × " + t.cols + " = " + (t.rows * t.cols) + "</div>" +
+      '<div class="tiny">' + t.rows + " 个 " + t.cols + "，就是 " + t.rows + " 行 " + t.cols + " 列。</div>" +
+      '<div class="tool-controls">' +
+        '<div class="stepper">行 <button type="button" class="btn icon-btn btn-ghost" data-act="block-op" data-op="r-">－</button>' +
+        "<b>" + t.rows + '</b><button type="button" class="btn icon-btn btn-mint" data-act="block-op" data-op="r+">＋</button></div>' +
+        '<div class="stepper">列 <button type="button" class="btn icon-btn btn-ghost" data-act="block-op" data-op="c-">－</button>' +
+        "<b>" + t.cols + '</b><button type="button" class="btn icon-btn btn-mint" data-act="block-op" data-op="c+">＋</button></div>' +
+      "</div></div>";
+  }
+  function blockOp(op) {
+    const t = state.tool;
+    if (op === "r+") t.rows = C.clamp(t.rows + 1, 1, 8);
+    if (op === "r-") t.rows = C.clamp(t.rows - 1, 1, 8);
+    if (op === "c+") t.cols = C.clamp(t.cols + 1, 1, 9);
+    if (op === "c-") t.cols = C.clamp(t.cols - 1, 1, 9);
+    state.usedTool = true;
+    soundPop();
+    paintBlocks($("#tool-panel"));
+  }
+
+  function paintCounter(box) {
+    const t = state.tool;
+    const n = t.hundreds * 100 + t.tens * 10 + t.ones;
+    box.innerHTML = '<div class="card">' +
+      '<div class="abacus">' +
+        rodHTML("百位", "hundreds", t.hundreds, false) +
+        rodHTML("十位", "tens", t.tens, false) +
+        rodHTML("个位", "ones", t.ones, false) +
+      "</div>" +
+      '<div class="eq-live">现在是 ' + n + "</div>" +
+      '<div class="tiny">' + t.hundreds + " 个百 + " + t.tens + " 个十 + " + t.ones + " 个一" +
+      (n >= 10 ? "　　竖式提示：" + (t.hundreds ? t.hundreds : "") + t.tens + t.ones : "") + "</div>" +
+      '<div class="tiny">个位满 10 会自动进到十位；个位是 0 还要减时，会从十位借 1 变成 10 个一。</div>' +
+      "</div>";
+  }
+  function rodChange(rod, delta) {
+    const t = state.tool;
+    if (rod === "ones") {
+      if (delta > 0) {
+        t.ones += 1;
+        if (t.ones >= 10) {
+          t.ones -= 10; t.tens += 1;
+          toast("个位满 10，向十位进 1 颗！", true);
+          if (t.tens >= 10) { t.tens -= 10; t.hundreds += 1; toast("十位满 10，向百位进 1 颗！", true); }
+        }
+      } else {
+        if (t.ones > 0) t.ones -= 1;
+        else if (t.tens > 0 || t.hundreds > 0) {
+          if (t.tens > 0) t.tens -= 1;
+          else { t.hundreds -= 1; t.tens = 9; }
+          t.ones = 9;
+          toast("从十位借 1，变成 10 个一，再减去 1 颗。", true);
+        } else { toast("已经是 0 啦"); return; }
+      }
+    } else if (rod === "tens") {
+      if (delta > 0) {
+        t.tens += 1;
+        if (t.tens >= 10) { t.tens -= 10; t.hundreds += 1; toast("十位满 10，向百位进 1 颗！", true); }
+      } else {
+        if (t.tens > 0) t.tens -= 1;
+        else if (t.hundreds > 0) { t.hundreds -= 1; t.tens = 9; toast("从百位借 1，变成 10 个十。", true); }
+        else { toast("十位已经是 0 啦"); return; }
+      }
+    } else {
+      if (delta > 0) t.hundreds = C.clamp(t.hundreds + 1, 0, 9);
+      else t.hundreds = C.clamp(t.hundreds - 1, 0, 9);
+    }
+    if (t.hundreds > 9) t.hundreds = 9;
+    state.usedTool = true;
+    soundPop();
+    paintCounter($("#tool-panel"));
+  }
+
+  function paintMeasure(box) {
+    const t = state.tool;
+    const locked = state.workshopMode === "practice" || state.workshopMode === "practice-free";
+    const tab = locked ? (state.practiceTask && state.practiceTask.tab) || state.measureTab : state.measureTab;
+    state.measureTab = tab;
+    const tabs = [
+      { id: "ruler", name: "尺子" },
+      { id: "angle", name: "认角" },
+      { id: "view", name: "积木" },
+      { id: "clock", name: "时钟" },
+    ];
+    let html = '<div class="tool-tabs">';
+    tabs.forEach(function (tb) {
+      const dis = locked && tb.id !== tab;
+      html += '<button type="button" class="btn ' + (tb.id === tab ? "btn-coral on" : "btn-ghost") + '" data-act="meas-tab" data-tab="' + tb.id + '"' + (dis ? " disabled" : "") + ">" + tb.name + "</button>";
+    });
+    html += "</div><div class='card'>";
+    if (tab === "ruler") {
+      html += renderRuler({ startAt: t.startAt, length: t.length, endAt: t.startAt + t.length });
+      html += '<div class="eq-live">我量到了 ' + t.measureValue + " 厘米</div>";
+      html += '<div class="tiny">先看彩笔从哪开始、到哪结束。不是从 0 开始时，要用右边减去左边。</div>';
+      html += '<div class="tool-controls">' +
+        '<button type="button" class="btn icon-btn btn-ghost" data-act="ruler-op" data-op="-">－</button>' +
+        '<button type="button" class="btn btn-sky" data-act="ruler-op" data-op="+">＋ 1 厘米</button>' +
+        "</div>";
+      if (!locked) html += '<div class="tool-controls"><button type="button" class="btn btn-ghost" data-act="ruler-new">换一根再量</button></div>';
+    } else if (tab === "angle") {
+      html += '<div class="angle-box">' + angleSVG(t.deg) +
+        '<div class="triangle-plate' + (t.usedSquare ? " show" : "") + '" id="tri-plate">' + setSquareSVG() + "</div></div>";
+      html += '<div class="tiny">先点「用三角板比一比」，看看它比直角大、小还是一样。</div>';
+      html += '<div class="tool-controls"><button type="button" class="btn btn-sky" data-act="use-square">用三角板比一比</button></div>';
+      if (t.usedSquare) {
+        const cmp = t.deg === 90 ? "和直角一样大，这是直角。" : (t.deg < 90 ? "比直角小，这是锐角。" : "比直角大，这是钝角。");
+        html += '<div class="hint-line">' + cmp + "</div>";
+      }
+      html += '<div class="tool-controls">' +
+        '<button type="button" class="btn ' + (t.angleName === "锐角" ? "btn-mint" : "btn-ghost") + '" data-act="pick-angle" data-name="锐角">锐角</button>' +
+        '<button type="button" class="btn ' + (t.angleName === "直角" ? "btn-mint" : "btn-ghost") + '" data-act="pick-angle" data-name="直角">直角</button>' +
+        '<button type="button" class="btn ' + (t.angleName === "钝角" ? "btn-mint" : "btn-ghost") + '" data-act="pick-angle" data-name="钝角">钝角</button>' +
+        "</div>";
+      if (!locked) html += '<div class="tool-controls"><button type="button" class="btn btn-ghost" data-act="angle-new">换一个角</button></div>';
+    } else if (tab === "view") {
+      html += isoSVG(t.shapeKey);
+      html += '<div class="view-btns" style="margin:10px 0">' +
+        [["front", "正面"], ["side", "侧面"], ["top", "上面"]].map(function (v) {
+          return '<button type="button" class="btn ' + (t.viewName === v[0] ? "btn-coral" : "btn-ghost") + '" data-act="set-view" data-v="' + v[0] + '">看' + v[1] + "</button>";
+        }).join("") + "</div>";
+      const views = C.viewsOf(t.shapeKey);
+      html += '<div style="text-align:center"><div class="tiny">现在看到的样子</div>' + silHTML(views[t.viewName]) + "</div>";
+      if (state.workshopMode === "practice" && state.practiceTask && state.practiceTask.tab === "view") {
+        const correct = state.practiceTask.targetSil;
+        const decoys = [];
+        ["front", "side", "top"].forEach(function (k) {
+          const sk = C.silKey(views[k]);
+          if (decoys.indexOf(sk) < 0) decoys.push(sk);
+        });
+        const otherKey = C.pick(C.SHAPE_KEYS.filter(function (k) { return k !== t.shapeKey; }));
+        const ov = C.viewsOf(otherKey);
+        ["front", "side", "top"].forEach(function (k) {
+          const sk = C.silKey(ov[k]);
+          if (decoys.indexOf(sk) < 0) decoys.push(sk);
+        });
+        if (decoys.indexOf(correct) < 0) decoys.unshift(correct);
+        const opts = decoys.slice(0, 4);
+        if (!t._viewOpts) t._viewOpts = C.shuffle(opts);
+        html += '<div class="tiny" style="margin-top:8px">选出正确的样子（还要切换到题目要求的方向哦）</div>';
+        html += '<div class="choices" style="grid-template-columns:repeat(2,1fr);margin-top:8px">';
+        t._viewOpts.forEach(function (sk) {
+          html += '<button type="button" class="choice' + (t.silKey === sk ? " good" : "") + '" data-act="pick-sil" data-k="' + escapeHtml(sk) + '">' + silHTML(silFromKey(sk)) + "</button>";
+        });
+        html += "</div>";
+      }
+      if (!locked) html += '<div class="tool-controls"><button type="button" class="btn btn-ghost" data-act="shape-new">换一堆积木</button></div>';
+    } else {
+      html += '<div class="clock-wrap">' + clockSVG(t.hour, t.minute) +
+        '<div class="eq-live">' + C.fmtTime(t.hour, t.minute) + "</div>" +
+        '<div class="tiny">短针是时针，长针是分针。长针每走一个数字是 5 分钟。</div>' +
+        '<div class="tool-controls">' +
+          '<button type="button" class="btn btn-ghost" data-act="clock-op" data-op="-5">－5 分</button>' +
+          '<button type="button" class="btn btn-sky" data-act="clock-op" data-op="+5">＋5 分</button>' +
+          '<button type="button" class="btn btn-ghost" data-act="clock-op" data-op="-60">－1 时</button>' +
+          '<button type="button" class="btn btn-mint" data-act="clock-op" data-op="+60">＋1 时</button>' +
+        "</div></div>";
+    }
+    html += "</div>";
+    box.innerHTML = html;
+  }
+
+  function setSquareSVG() {
+    return '<svg width="130" height="130" viewBox="0 0 130 130">' +
+      '<polygon points="10,120 10,20 110,120" fill="#9ad7ff" fill-opacity="0.7" stroke="#2b6ea8" stroke-width="3"/>' +
+      '<rect x="10" y="106" width="14" height="14" fill="none" stroke="#d94b2b" stroke-width="3"/>' +
+      "</svg>";
+  }
+
+  function confirmPractice() {
+    const task = state.practiceTask;
+    if (!task) return;
+    if (!state.usedTool && JSON.stringify(state.tool) === state.toolStart) {
+      toast("先动手摆一摆、拨一拨呀！");
+      const panel = $("#tool-panel");
+      if (panel) { panel.classList.remove("shake"); void panel.offsetWidth; panel.classList.add("shake"); }
+      soundWrong();
+      return;
+    }
+    if (task.tab === "angle" && !state.tool.usedSquare) {
+      toast("先用三角板比一比，再选出角的名字。");
+      soundWrong();
+      return;
+    }
+    const ok = C.checkPractice(task, practiceState());
+    if (!ok) {
+      soundWrong();
+      toast("还差一点点，再摆一摆、再看看～");
+      return;
+    }
+    soundCorrect();
+    const r = C.applyPracticeSuccess(state.progress, state.practiceLessonId);
+    save();
+    if (r.type === "unlocked") {
+      soundUnlock();
+      openModal(
+        '<div class="badge-unlock">🏅</div><h3>解锁徽章到手啦！</h3>' +
+        "<p>" + escapeHtml(r.message) + "</p>" +
+        '<div class="modal-actions"><button type="button" class="btn btn-coral btn-lg" data-act="back-to-quiz" data-id="' + r.lessonId + '">回到第 ' + r.lessonId + " 课继续闯关</button></div>"
+      );
+    } else {
+      toast("真好！再练 " + r.remain + " 题就解锁啦！", true);
+      const L = state.progress.lessons[state.practiceLessonId];
+      state.practiceTask = C.genPractice(L.practiceWorkshop, L.practiceTab, L.practiceConcept);
+      initToolFromTask(state.practiceTask);
+      renderWorkshop();
+    }
+  }
+
+  function practiceState() {
+    const t = state.tool;
+    const kind = state.practiceTask.kind;
+    if (kind === "sticks") return { bundles: t.bundles, singles: t.singles };
+    if (kind === "blocks") return { rows: t.rows, cols: t.cols };
+    if (kind === "counter") return { hundreds: t.hundreds, tens: t.tens, ones: t.ones };
+    return {
+      measureValue: t.measureValue,
+      angleName: t.angleName,
+      viewName: t.viewName,
+      silKey: t.silKey,
+      hour: t.hour,
+      minute: t.minute,
+    };
+  }
+
+  function startFreeChallenge() {
+    const kind = state.workshop;
+    const tab = kind === "measure" ? state.measureTab : null;
+    const task = C.genPractice(kind, tab, "");
+    state.workshopMode = "practice-free";
+    state.practiceTask = task;
+    state.practiceLessonId = null;
+    initToolFromTask(task);
+    const scBannerNeed = true;
+    renderWorkshopFreeChallenge();
+  }
+
+  function renderWorkshopFreeChallenge() {
+    const sc = $("#sc-shop");
+    const task = state.practiceTask;
+    const kind = task.kind;
+    const w = C.WORKSHOPS[kind];
+    sc.innerHTML = '<div class="topbar">' + backBtn("ws-free-back") + "<h2>" + w.emoji + " " + w.name + "</h2></div>" +
+      '<div class="shop-banner">' + escapeHtml(task.prompt) + "</div>" +
+      '<div class="tool-panel" id="tool-panel"></div>' +
+      '<div style="max-width:720px;margin:16px auto 24px;display:flex;flex-direction:column;gap:10px;align-items:center">' +
+        '<button type="button" class="btn btn-coral btn-lg btn-wide" data-act="confirm-free">我摆好了</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="ws-free-back">返回自由练习</button>' +
+      "</div>";
+    paintTool(kind);
+  }
+
+  function confirmFree() {
+    const task = state.practiceTask;
+    if (!state.usedTool && JSON.stringify(state.tool) === state.toolStart) {
+      toast("先动手摆一摆呀！");
+      soundWrong();
+      return;
+    }
+    if (task.tab === "angle" && !state.tool.usedSquare) {
+      toast("先用三角板比一比，再选出角的名字。");
+      return;
+    }
+    if (C.checkPractice(task, practiceState())) {
+      soundCorrect();
+      toast("完全正确！真棒！", true);
+    } else {
+      soundWrong();
+      toast("还差一点，再试试看～");
+    }
+  }
+
+  /* ---------- 事件 ---------- */
+  function onClick(ev) {
+    const t = ev.target.closest("[data-act]");
+    if (!t) {
+      if (ev.target.id === "modal") hideModal();
+      return;
+    }
+    const act = t.getAttribute("data-act");
+    if (act !== "key") soundClick();
+    if (act === "close-modal") { hideModal(); return; }
+    if (act === "map") { hideModal(); renderMap(); show("#sc-map"); return; }
+    if (act === "home") { renderHome(); show("#sc-home"); return; }
+    if (act === "achv") { renderAchv(); show("#sc-achv"); return; }
+    if (act === "workshops") { renderWorkshopsHub(); show("#sc-workshops"); return; }
+    if (act === "open-ws") { openWorkshop(t.getAttribute("data-ws"), "free"); return; }
+    if (act === "lesson") { hideModal(); enterLesson(parseInt(t.getAttribute("data-id"), 10)); return; }
+    if (act === "quiz-back") {
+      openModal("<h3>先回到地图吗？</h3><p>别担心，这一课的进度会替你保存好。</p>" +
+        '<div class="modal-actions"><button type="button" class="btn btn-coral" data-act="map">回到地图</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="close-modal">继续闯关</button></div>');
+      return;
+    }
+    if (act === "answer") { submitAnswer(t.getAttribute("data-val")); return; }
+    if (act === "key") {
+      const k = t.getAttribute("data-k");
+      if (k === "ok") {
+        if (!state.inputValue) { toast("先在键盘上点出答案呀"); return; }
+        submitAnswer(state.inputValue);
+        return;
+      }
+      soundPop();
+      if (k === "del") state.inputValue = "";
+      else if (state.inputValue.length < 4) state.inputValue += k;
+      const scn = $("#ans-screen");
+      if (scn) scn.textContent = state.inputValue || "？";
+      return;
+    }
+    if (act === "confused") { if (!state.awaiting) onFailOrConfused("confused"); return; }
+    if (act === "go-practice") {
+      hideModal();
+      const id = parseInt(t.getAttribute("data-id"), 10);
+      const L = state.progress.lessons[id];
+      openWorkshop(L.practiceWorkshop, "practice", id);
+      return;
+    }
+    if (act === "practice-back") {
+      openModal("<h3>先离开练习吗？</h3><p>练习进度会保存。不过要先练会 2 题，才能继续闯这一课哦。</p>" +
+        '<div class="modal-actions"><button type="button" class="btn btn-coral" data-act="map">回到地图</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="close-modal">继续练习</button></div>');
+      return;
+    }
+    if (act === "confirm-practice") { confirmPractice(); return; }
+    if (act === "back-to-quiz") {
+      hideModal();
+      enterLesson(parseInt(t.getAttribute("data-id"), 10));
+      return;
+    }
+    if (act === "stick-op") { stickOp(t.getAttribute("data-op")); return; }
+    if (act === "block-op") { blockOp(t.getAttribute("data-op")); return; }
+    if (act === "meas-tab") {
+      if (state.workshopMode === "practice") return;
+      state.measureTab = t.getAttribute("data-tab");
+      paintMeasure($("#tool-panel"));
+      return;
+    }
+    if (act === "ruler-op") {
+      const d = t.getAttribute("data-op") === "+" ? 1 : -1;
+      state.tool.measureValue = C.clamp(state.tool.measureValue + d, 0, 15);
+      state.usedTool = true;
+      soundPop();
+      paintMeasure($("#tool-panel"));
+      return;
+    }
+    if (act === "ruler-new") {
+      state.tool.startAt = C.pick([0, 0, 0, 1, 2]);
+      state.tool.length = C.rnd(3, 10);
+      state.tool.measureValue = 0;
+      paintMeasure($("#tool-panel"));
+      return;
+    }
+    if (act === "use-square") {
+      state.tool.usedSquare = true;
+      state.usedTool = true;
+      soundPop();
+      paintMeasure($("#tool-panel"));
+      return;
+    }
+    if (act === "pick-angle") {
+      state.tool.angleName = t.getAttribute("data-name");
+      state.usedTool = true;
+      soundPop();
+      paintMeasure($("#tool-panel"));
+      return;
+    }
+    if (act === "angle-new") {
+      state.tool.deg = C.pick([30, 40, 45, 60, 70, 90, 90, 110, 120, 135, 150]);
+      state.tool.angleName = "";
+      state.tool.usedSquare = false;
+      paintMeasure($("#tool-panel"));
+      return;
+    }
+    if (act === "set-view") {
+      state.tool.viewName = t.getAttribute("data-v");
+      state.usedTool = true;
+      syncViewSil();
+      paintMeasure($("#tool-panel"));
+      return;
+    }
+    if (act === "pick-sil") {
+      state.tool.silKey = t.getAttribute("data-k");
+      state.usedTool = true;
+      paintMeasure($("#tool-panel"));
+      return;
+    }
+    if (act === "shape-new") {
+      state.tool.shapeKey = C.pick(C.SHAPE_KEYS);
+      state.tool.viewName = "front";
+      state.tool.silKey = "";
+      state.tool._viewOpts = null;
+      syncViewSil();
+      paintMeasure($("#tool-panel"));
+      return;
+    }
+    if (act === "clock-op") {
+      const add = parseInt(t.getAttribute("data-op"), 10);
+      const nx = C.addMinutes(state.tool.hour, state.tool.minute, add);
+      state.tool.hour = nx.h;
+      state.tool.minute = nx.m;
+      state.usedTool = true;
+      soundPop();
+      paintMeasure($("#tool-panel"));
+      return;
+    }
+    if (act === "free-challenge") { startFreeChallenge(); return; }
+    if (act === "confirm-free") { confirmFree(); return; }
+    if (act === "ws-free-back") { openWorkshop(state.workshop, "free"); return; }
+    if (act === "reset") {
+      openModal("<h3>重新开始冒险吗？</h3><p>星星、勋章和闯关进度都会清空，教具还可以继续玩。</p>" +
+        '<div class="modal-actions"><button type="button" class="btn btn-coral" data-act="reset-yes">确定重新开始</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="close-modal">先不了</button></div>');
+      return;
+    }
+    if (act === "reset-yes") {
+      const muted = state.progress.muted;
+      state.progress = C.createInitialProgress();
+      state.progress.muted = muted;
+      save();
+      hideModal();
+      renderAchv();
+      toast("已经重新出发啦！", true);
+      return;
+    }
+  }
+
+  function boot() {
+    state.progress = loadProgress();
+    syncMuteBtn();
+    renderHome();
+    show("#sc-home");
+    document.addEventListener("click", onClick);
+    $("#btn-mute").addEventListener("click", function (e) {
+      e.stopPropagation();
+      state.progress.muted = !state.progress.muted;
+      save();
+      if (!state.progress.muted) { ctx(); soundClick(); }
+    });
+    document.addEventListener("touchstart", function resume() {
+      ctx();
+    }, { passive: true, once: false });
+    // 缩放已由 viewport + touch-action: manipulation 处理，不再拦截连点。
+    document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+  }
+
+  window.MathG2UI = {
+    boot: boot,
+    state: state,
+    loadProgress: loadProgress,
+  };
+
+  if (!window.__MATHG2_TEST__) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+    else boot();
+  }
+})();
+
+  </script>
+</body>
+</html>
