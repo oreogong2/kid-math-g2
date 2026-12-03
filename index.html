@@ -525,14 +525,20 @@ button, input {
 .abacus {
   display: flex;
   justify-content: center;
-  gap: 18px;
+  gap: 12px;
   padding: 10px 0;
+  flex-wrap: wrap;
 }
-.rod-col { text-align: center; }
-.rod-title { font-weight: 800; margin-bottom: 6px; font-size: 16px; }
+.rod-col {
+  text-align: center;
+  min-width: 108px;
+  flex: 0 0 108px;
+}
+.rod-title { font-weight: 800; margin-bottom: 6px; font-size: 18px; }
 .rod {
-  width: 54px;
+  width: 72px;
   height: 260px;
+  margin: 0 auto;
   background: #f6e2b8;
   border-radius: 18px;
   border: 3px solid #e0c48a;
@@ -542,6 +548,7 @@ button, input {
   align-items: center;
   padding: 8px 0;
   gap: 3px;
+  cursor: pointer;
 }
 .rod:before {
   content: "";
@@ -550,18 +557,40 @@ button, input {
   width: 4px; margin-left: -2px;
   background: #c9a36a;
   border-radius: 2px;
+  pointer-events: none;
 }
 .bead {
   position: relative;
   z-index: 1;
-  width: 40px; height: 20px;
-  border-radius: 10px;
+  width: 52px; height: 22px;
+  border-radius: 11px;
   box-shadow: inset 0 -3px 0 rgba(0,0,0,0.12), 0 1px 0 #fff8;
+  cursor: pointer;
 }
 .bead.ones { background: #ff9a4a; }
 .bead.tens { background: #6ec3ff; }
 .bead.hundreds { background: #c9a7ff; }
-.bead.in { animation: popin 0.2s ease; }
+.bead.in { animation: popin 0.25s ease; }
+.bead:active { transform: scale(0.92); }
+.rod-count { font-weight: 800; margin: 6px 0 4px; font-size: 16px; }
+.rod-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+.rod-btns .btn {
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 6px;
+  font-size: 18px;
+}
+.eq-live.jump { animation: jumpnum 0.32s ease; }
+@keyframes jumpnum {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
 
 /* 尺子 */
 .ruler-wrap { overflow-x: auto; padding: 8px 0 16px; }
@@ -2256,10 +2285,24 @@ button, input {
   function rodHTML(title, cls, count, readonly) {
     let beads = "";
     const show = Math.min(count, 10);
-    for (let i = 0; i < show; i++) beads += '<div class="bead ' + cls + '"></div>';
+    for (let i = 0; i < show; i++) {
+      beads += '<div class="bead ' + cls + ' in"' +
+        (readonly ? "" : ' data-act="rod-change" data-rod="' + cls + '" data-delta="-1" role="button" aria-label="拿走一颗' + title + '珠"') +
+        "></div>";
+    }
+    const rodAct = readonly
+      ? ' data-rod="' + cls + '" data-ro="1"'
+      : ' data-act="rod-change" data-rod="' + cls + '" data-delta="1" data-ro="0" role="button" aria-label="在' + title + '加上一颗珠"';
+    const btns = readonly ? "" : (
+      '<div class="rod-count">' + count + " 颗</div>" +
+      '<div class="rod-btns">' +
+        '<button type="button" class="btn btn-mint rod-plus" data-act="rod-change" data-rod="' + cls + '" data-delta="1" aria-label="' + title + '加一颗">＋ 1 颗</button>' +
+        '<button type="button" class="btn btn-ghost rod-minus" data-act="rod-change" data-rod="' + cls + '" data-delta="-1" aria-label="' + title + '减一颗">－ 1 颗</button>' +
+      "</div>"
+    );
     return '<div class="rod-col"><div class="rod-title">' + title + "</div>" +
-      '<div class="rod" data-rod="' + cls + '" data-ro="' + (readonly ? "1" : "0") + '">' + beads + "</div>" +
-      (readonly ? "" : '<div class="tool-controls" style="margin-top:8px"><button type="button" class="btn icon-btn btn-mint rod-plus" data-rod="' + cls + '">＋</button><button type="button" class="btn icon-btn btn-ghost rod-minus" data-rod="' + cls + '">－</button></div>') +
+      '<div class="rod"' + rodAct + ">" + beads + "</div>" +
+      btns +
       "</div>";
   }
 
@@ -2855,7 +2898,7 @@ button, input {
     paintBlocks($("#tool-panel"));
   }
 
-  function paintCounter(box) {
+  function paintCounter(box, jumped) {
     const t = state.tool;
     const n = t.hundreds * 100 + t.tens * 10 + t.ones;
     box.innerHTML = '<div class="card">' +
@@ -2864,14 +2907,17 @@ button, input {
         rodHTML("十位", "tens", t.tens, false) +
         rodHTML("个位", "ones", t.ones, false) +
       "</div>" +
-      '<div class="eq-live">现在是 ' + n + "</div>" +
+      '<div class="eq-live' + (jumped ? " jump" : "") + '" id="counter-value">现在是 ' + n + "</div>" +
       '<div class="tiny">' + t.hundreds + " 个百 + " + t.tens + " 个十 + " + t.ones + " 个一" +
       (n >= 10 ? "　　竖式提示：" + (t.hundreds ? t.hundreds : "") + t.tens + t.ones : "") + "</div>" +
-      '<div class="tiny">个位满 10 会自动进到十位；个位是 0 还要减时，会从十位借 1 变成 10 个一。</div>' +
+      '<div class="tiny">点下面的「＋ 1 颗 / － 1 颗」，也可以直接点珠子拿走、点档杆空处加上。个位满 10 会自动进到十位；个位是 0 还要减时，会从十位借 1 变成 10 个一。</div>' +
+      '<div class="tool-controls"><button type="button" class="btn btn-ghost" data-act="rod-reset">清零</button></div>' +
       "</div>";
   }
   function rodChange(rod, delta) {
     const t = state.tool;
+    if (!t || t.ones == null) return;
+    delta = Number(delta);
     if (rod === "ones") {
       if (delta > 0) {
         t.ones += 1;
@@ -2898,19 +2944,39 @@ button, input {
         else if (t.hundreds > 0) { t.hundreds -= 1; t.tens = 9; toast("从百位借 1，变成 10 个十。", true); }
         else { toast("十位已经是 0 啦"); return; }
       }
+    } else if (rod === "hundreds") {
+      if (delta > 0) {
+        if (t.hundreds >= 9) { toast("百位最多 9 颗啦"); return; }
+        t.hundreds += 1;
+      } else {
+        if (t.hundreds <= 0) { toast("已经是 0 啦"); return; }
+        t.hundreds -= 1;
+      }
     } else {
-      if (delta > 0) t.hundreds = C.clamp(t.hundreds + 1, 0, 9);
-      else t.hundreds = C.clamp(t.hundreds - 1, 0, 9);
+      return;
     }
     if (t.hundreds > 9) t.hundreds = 9;
     state.usedTool = true;
     soundPop();
-    paintCounter($("#tool-panel"));
+    const box = $("#tool-panel");
+    if (box) paintCounter(box, true);
+  }
+
+  function rodReset() {
+    if (!state.tool) return;
+    state.tool.hundreds = 0;
+    state.tool.tens = 0;
+    state.tool.ones = 0;
+    state.usedTool = true;
+    soundPop();
+    toast("计数器清零啦", true);
+    const box = $("#tool-panel");
+    if (box) paintCounter(box, true);
   }
 
   function paintMeasure(box) {
     const t = state.tool;
-    const locked = state.workshopMode === "practice" || state.workshopMode === "practice-free";
+    const locked = state.workshopMode === "practice";
     const tab = locked ? (state.practiceTask && state.practiceTask.tab) || state.measureTab : state.measureTab;
     state.measureTab = tab;
     const tabs = [
@@ -3165,6 +3231,8 @@ button, input {
     }
     if (act === "stick-op") { stickOp(t.getAttribute("data-op")); return; }
     if (act === "block-op") { blockOp(t.getAttribute("data-op")); return; }
+    if (act === "rod-change") { rodChange(t.getAttribute("data-rod"), t.getAttribute("data-delta")); return; }
+    if (act === "rod-reset") { rodReset(); return; }
     if (act === "meas-tab") {
       if (state.workshopMode === "practice") return;
       state.measureTab = t.getAttribute("data-tab");
@@ -3283,6 +3351,11 @@ button, input {
     boot: boot,
     state: state,
     loadProgress: loadProgress,
+    openWorkshop: openWorkshop,
+    rodChange: rodChange,
+    rodReset: rodReset,
+    stickOp: stickOp,
+    blockOp: blockOp,
   };
 
   if (!window.__MATHG2_TEST__) {
